@@ -59,3 +59,21 @@ Nunca coloque essas chaves no código nem em arquivos do repositório.
 - `api/admin/login.js`, `api/admin/leads.js`, `api/admin/logout.js` — endpoints do admin.
 - `sql/supabase.sql` — SQL completo da tabela `acessos`.
 - `vercel.json` — roteamento de `/admin` para `admin.html`.
+## Atualização 23/12/2026 — planos, Pixel e GRANT
+
+### Planos com o mesmo conteúdo
+- Básico (R$14,90) e Completo (R$19,90) liberam os mesmos 12 livros em português (461 páginas, 100 missões + 6 bônus + guia). Não há corte de conteúdo no Básico.
+- No banco, `plano` vale `basico` ou `completo`; a diferença é só o preço pago. R$19,90 é o preço principal e R$14,90 é o preço de fechamento no X1.
+- O webhook `/api/hotmart` normaliza o nome do produto/plano da Hotmart para `basico` ou `completo` antes de gravar.
+- No `/admin`, as seleções de plano oferecem `basico` e `completo`.
+
+### Meta Pixel
+- Pixel Meta instalado nas páginas da área de membros: ID `1523664019827551` ("Missão Detetive Júnior").
+- Dispara `PageView` em todas as páginas (login, área de membros e `/admin`) e `ViewContent` quando a área de membros é exibida.
+- Não há `InitiateCheckout` nem `Purchase` neste site: a compra acontece no checkout da Hotmart, fora da área de membros.
+- Observação técnica: o código do Pixel foi incluído no fim de `index.html` e de `admin.html` (o editor web do GitHub nesta sessão não permite inserir no meio do arquivo); o navegador executa o código em toda abertura de página e os eventos disparam da mesma forma que no `<head>`.
+
+### Correção de permissão no Supabase (42501)
+- A tabela `acessos` foi criada sem o GRANT para o `service_role`, e o PostgREST retornava `42501 permission denied for table acessos` (o `/api/status` mostrava `tabela_acessos: false` e o login falhava com "Erro ao consultar o acesso.").
+- Correção aplicada no projeto em 23/12/2026 e incluída no `sql/supabase.sql`: `grant select, insert, update, delete on public.acessos to service_role;`
+- A chave usada em `SUPABASE_SERVICE_KEY` na Vercel é a chave secreta no formato novo (`sb_secret_...`, em Supabase → Settings → API Keys → Secret keys). A chave legada JWT (`service_role`) foi substituída em Production, Preview e Development.
