@@ -1,0 +1,9 @@
+{
+  "name": "missao-detetive-junior",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Área de membros Missão Detetive Júnior — login por telefone/e-mail, Supabase e funções serverless na Vercel",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.4"
+  }
+}
