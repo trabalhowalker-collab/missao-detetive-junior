@@ -24,3 +24,6 @@ create index if not exists acessos_plano_idx on public.acessos (plano);
 
 -- RLS ativado e SEM política pública: só o servidor (service_role) acessa a tabela.
 alter table public.acessos enable row level security;
+-- Permissão do servidor (service_role): sem ela o PostgREST retorna 42501 "permission denied for table acessos".
+-- Aplicado no projeto em 23/12/2026 (a tabela criada antes não tinha esse GRANT).
+grant select, insert, update, delete on public.acessos to service_role;
