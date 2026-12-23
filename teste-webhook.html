@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Teste Webhook (temporário)</title></head>
+<body>
+<h1>Teste do webhook /api/hotmart (página temporária — será excluída)</h1>
+<button id="b1">1. hottok inválido (esperado: 401)</button><br><br>
+<button id="b2">2. Compra aprovada A — Completo (esperado: criado, plano completo)</button><br><br>
+<button id="b3">3. Compra aprovada A de novo (esperado: atualizado, mesmo id)</button><br><br>
+<button id="b4">4. Compra aprovada C — só e-mail, Básico (esperado: criado, plano basico)</button><br><br>
+<button id="b5">5. Reembolso A (esperado: status reembolsado)</button><br><br>
+<pre id="saida">Clique em um botão.</pre>
+<script>
+var HOTTOK='TESTE-HOTTOK-MDJ-2026';
+var saida=document.getElementById('saida');
+async function chamar(url,corpo){
+  var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)});
+  var t=await r.text();
+  saida.textContent='HTTP '+r.status+'\n'+t;
+}
+var compraA={event:'PURCHASE_APPROVED',data:{buyer:{email:'comprador-completo@teste.com',phone:'+55 (11) 91111-2222'},product:{name:'Missão Detetive Júnior - Plano Completo'}}};
+document.getElementById('b1').onclick=function(){chamar('/api/hotmart?hottok=ERRADO',compraA);};
+document.getElementById('b2').onclick=function(){chamar('/api/hotmart?hottok='+HOTTOK,compraA);};
+document.getElementById('b3').onclick=function(){chamar('/api/hotmart?hottok='+HOTTOK,compraA);};
+document.getElementById('b4').onclick=function(){chamar('/api/hotmart?hottok='+HOTTOK,{event:'PURCHASE_APPROVED',data:{buyer:{email:'somentemail@teste.com'},product:{name:'Missão Detetive Júnior - Básico'}}});};
+document.getElementById('b5').onclick=function(){chamar('/api/hotmart?hottok='+HOTTOK,{event:'PURCHASE_REFUNDED',data:{buyer:{email:'comprador-completo@teste.com',phone:'+55 (11) 91111-2222'},product:{name:'Missão Detetive Júnior - Plano Completo'}}});};
+</script>
+</body>
+</html>
