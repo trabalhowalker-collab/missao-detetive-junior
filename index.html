@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão Detetive Júnior — Área de Membros</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fff8e7;color:#2b2118}header{background:#1d3557;color:#fff;padding:28px 16px;text-align:center}header h1{margin:0;font-size:30px}header p{margin:8px 0 0;opacity:.9}main{max-width:900px;margin:0 auto;padding:20px 16px 60px}.card{background:#fff;border:2px solid #f2c14e;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}h2{color:#1d3557}label{display:block;font-weight:700;margin:8px 0 4px}input[type=tel]{width:100%;padding:12px;font-size:18px;border:2px solid #1d3557;border-radius:10px}button{background:#e63946;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}button.sec{background:#1d3557}button:disabled{background:#bbb;cursor:not-allowed}.barra{height:14px;background:#eee;border-radius:8px;overflow:hidden}.barra>div{height:100%;background:#2a9d8f}.livro{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.livro b{font-size:17px}.muted{color:#666;font-size:14px}.aviso{background:#fff3cd;border:1px solid #f2c14e;border-radius:10px;padding:12px;margin:12px 0}.erro{color:#b00020;font-weight:700}.escondido{display:none}input[type=range]{width:100%}.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}</style>
+</head>
+<body>
+<header>
+<h1>Missão Detetive Júnior</h1>
+<p>Área de membros — atividades imprimíveis para crianças</p>
+</header>
+<main>
+<section id="tela-login" class="card">
+<h2>Entrar na área de membros</h2>
+<p>Digite o número de celular usado na compra. <b>Não usamos senha nem e-mail:</b> o acesso é liberado pelo responsável após a aprovação do seu número.</p>
+<label for="telefone">Número de celular (com DDD)</label>
+<input type="tel" id="telefone" placeholder="(11) 99999-9999" autocomplete="tel">
+<button id="btn-entrar" onclick="entrar()">Entrar</button>
+<p id="msg-login" class="erro"></p>
+<p class="muted">Se o seu número ainda não foi aprovado, você verá um aviso e deverá aguardar a liberação do responsável.</p>
+</section>
+<section id="tela-membros" class="escondido">
+<div class="topo"><h2>Bem-vindo(a), detetive!</h2><button class="sec" onclick="sair()">Sair</button></div>
+<p class="muted">Logado com o celular: <b id="tel-logado"></b></p>
+<div class="card" id="card-continue"></div>
+<div class="card">
+<h2>Seu progresso geral</h2>
+<div class="barra"><div id="barra-geral" style="width:0%"></div></div>
+<p><b id="pct-geral">0%</b> concluído — <span id="pag-geral">0 de 461 páginas</span> (12 livros)</p>
+</div>
+<h2>Os 12 livros</h2>
+<p class="muted">Marque as páginas já feitas em cada livro para acompanhar o progresso. Os arquivos em PDF serão liberados para download assim que forem enviados pelo responsável.</p>
+<div id="lista-livros"></div>
+<div class="aviso"><b>Atenção:</b> os 12 PDFs (461 páginas no total) ainda não foram enviados para esta área. Assim que o responsável fizer o upload, o botão de download de cada livro será ativado.</div>
+</section>
+</main>
+<script>
+var TELEFONES_APROVADOS = [];
+var LIVROS = [
+{n:"01",t:"100 Missões",p:110,arq:"01-100-missoes.pdf"},
+{n:"02",t:"50 Missões — Plano Básico",p:56,arq:"02-50-missoes-plano-basico.pdf"},
+{n:"03",t:"Desafios Sem Telas",p:35,arq:"03-desafios-sem-telas.pdf"},
+{n:"04",t:"Detetive Matemático",p:29,arq:"04-detetive-matematico.pdf"},
+{n:"05",t:"Memória de Elefante",p:24,arq:"05-memoria-de-elefante.pdf"},
+{n:"06",t:"Mistérios em Família",p:13,arq:"06-misterios-em-familia.pdf"},
+{n:"07",t:"Expedição Jurássica",p:56,arq:"07-expedicao-jurassica.pdf"},
+{n:"08",t:"Mistérios do Espaço",p:56,arq:"08-misterios-do-espaco.pdf"},
+{n:"09",t:"Aventura de Férias",p:67,arq:"09-aventura-de-ferias.pdf"},
+{n:"10",t:"Kit do Detetive",p:5,arq:"10-kit-do-detetive.pdf"},
+{n:"11",t:"Diplomas",p:3,arq:"11-diplomas.pdf"},
+{n:"12",t:"Guia para Adultos e Progresso",p:7,arq:"12-guia-para-adultos-e-progresso.pdf"}
+];
+var TOTAL = 461;
+function soDigitos(s){return (s||"").replace(/\D/g,"");}
+function prog(){try{return JSON.parse(localStorage.getItem("mdj_progresso")||"{}");}catch(e){return {};}}
+function salvarProg(p){localStorage.setItem("mdj_progresso",JSON.stringify(p));}
+function entrar(){
+  var tel = soDigitos(document.getElementById("telefone").value);
+  var msg = document.getElementById("msg-login");
+  if(tel.length < 10){msg.textContent="Digite um número de celular válido, com DDD.";return;}
+  if(tel.length===10||tel.length===11){tel="55"+tel;}
+  if(TELEFONES_APROVADOS.indexOf(tel)===-1){msg.textContent="Este número ainda não foi aprovado. Aguarde a liberação do responsável após a confirmação da compra.";return;}
+  localStorage.setItem("mdj_telefone",tel); mostrarMembros();
+}
+function sair(){localStorage.removeItem("mdj_telefone");document.getElementById("tela-membros").classList.add("escondido");document.getElementById("tela-login").classList.remove("escondido");}
+function mostrarMembros(){
+  var tel=localStorage.getItem("mdj_telefone"); if(!tel) return;
+  document.getElementById("tel-logado").textContent=tel;
+  document.getElementById("tela-login").classList.add("escondido");
+  document.getElementById("tela-membros").classList.remove("escondido");
+  render();
+}
+function render(){
+  var p=prog(), lista=document.getElementById("lista-livros"), html="", feitas=0, ultimo=null;
+  LIVROS.forEach(function(L){
+    var f=p[L.n]||0; feitas+=f;
+    var pct=L.p?Math.round(f/L.p*100):0;
+    if(f>0 && f<L.p) ultimo=L;
+    html+='<div class="card livro"><div style="flex:1;min-width:220px"><b>'+L.n+' — '+L.t+'</b><div class="muted">'+L.p+' páginas • '+f+' feitas • '+pct+'%</div><div class="barra" style="margin:8px 0"><div style="width:'+pct+'%"></div></div><label>Páginas concluídas: <span id="rot-'+L.n+'">'+f+'</span> de '+L.p+'</label><input type="range" min="0" max="'+L.p+'" value="'+f+'" oninput="marcar(\''+L.n+'\',this.value)"></div><div><button disabled title="PDF ainda não enviado">Baixar PDF (em breve)</button></div></div>';
+  });
+  lista.innerHTML=html;
+  var pctG=Math.round(feitas/TOTAL*100);
+  document.getElementById("barra-geral").style.width=pctG+"%";
+  document.getElementById("pct-geral").textContent=pctG+"%";
+  document.getElementById("pag-geral").textContent=feitas+" de "+TOTAL+" páginas";
+  var c=document.getElementById("card-continue");
+  if(pctG>=100){c.innerHTML="<h2>Parabéns, detetive!</h2><p>Você concluiu os 12 livros — 461 páginas de missões!</p>";}
+  else if(ultimo){c.innerHTML="<h2>Continue de onde parou</h2><p>Seu livro em andamento: <b>"+ultimo.n+" — "+ultimo.t+"</b> ("+(p[ultimo.n]||0)+" de "+ultimo.p+" páginas).</p>";}
+  else{c.innerHTML="<h2>Continue de onde parou</h2><p>Você ainda não começou nenhum livro. Que tal começar pelo <b>01 — 100 Missões</b>?</p>";}
+}
+function marcar(n,v){var p=prog();p[n]=parseInt(v,10);salvarProg(p);document.getElementById("rot-"+n).textContent=v;render();}
+if(localStorage.getItem("mdj_telefone")){mostrarMembros();}
+</script>
+</body>
+</html>
