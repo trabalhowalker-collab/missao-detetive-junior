@@ -1,0 +1,29 @@
+// POST /api/login — entra direto, sem senha e sem link novo, se o telefone ou e-mail estiver liberado.
+// Somente LEITURA no banco: o login nunca grava nada (a prévia de link do WhatsApp não grava nada).
+const lib = require('./_lib');
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return lib.json(res, 405, { ok: false, erro: 'Método não permitido.' });
+  const corpo = await lib.lerCorpo(req);
+  const entrada = String(corpo.identificador || corpo.telefone || corpo.email || '').trim();
+  if (!entrada) return lib.json(res, 400, { ok: false, erro: 'Informe o telefone ou o e-mail da compra.' });
+  const sb = lib.supabase();
+  if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
+  let consulta;
+  if (lib.ehEmail(entrada)) {
+    const email = lib.normalizarEmail(entrada);
+    consulta = sb.from('acessos').select('*').eq('email', email).maybeSingle();
+  } else {
+    let tel = lib.soDigitos(entrada);
+    if (tel.length === 10 || tel.length === 11) tel = '55' + tel;
+    consulta = sb.from('acessos').select('*').eq('telefone', tel).maybeSingle();
+  }
+  const { data, error } = await consulta;
+  if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao consultar o acesso.' });
+  if (!data || data.status !== 'pago') {
+    return lib.json(res, 403, { ok: false, erro: 'Este telefone ou e-mail ainda não foi aprovado. Aguarde a liberação do responsável após a confirmação da compra.' });
+  }
+  const sessao = { v: 1, id: data.id, tel: data.telefone || null, email: data.email || null, plano: data.plano || null, verificadoEm: Date.now() };
+  res.setHeader('Set-Cookie', lib.cookieSessao(lib.assinar(sessao), 30 * 24 * 3600));
+  return lib.json(res, 200, { ok: true, plano: data.plano || null, telefone: data.telefone || null, email: data.email || null });
+};
