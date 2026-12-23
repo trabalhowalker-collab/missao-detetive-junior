@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel Admin — Missão Detetive Júnior</title>
+<style>
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0D1D38;color:#fff;min-height:100vh}main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}h1{color:#F5B921;margin:0 0 4px}h1 span{color:#fff}.sub{color:rgba(255,255,255,.75);margin:0 0 20px}.card{background:#12294D;border:2px solid #F5B921;border-radius:14px;padding:18px;margin:14px 0}.card h2{margin:0 0 10px;color:#fff}label{display:block;font-weight:700;margin:8px 0 4px;color:#F5B921}input,select,textarea{width:100%;padding:11px;font-size:15px;border:2px solid #F5B921;border-radius:10px;background:#0D1D38;color:#fff}textarea{min-height:110px;resize:vertical}button{background:#F5B921;color:#0D1D38;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:800;cursor:pointer}button.vermelho{background:#D92B2B;color:#fff}button.cinza{background:#33415e;color:#fff}button.pequeno{padding:6px 10px;font-size:13px;margin:2px}.totais{display:flex;gap:12px;flex-wrap:wrap}.total{flex:1;min-width:140px;background:#fff;color:#0D1D38;border-radius:12px;padding:14px;text-align:center}.total b{font-size:26px;display:block}.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.filtros>div{flex:1;min-width:150px}table{width:100%;border-collapse:collapse;background:#fff;color:#2b2118;border-radius:12px;overflow:hidden}th,td{padding:9px 8px;text-align:left;font-size:14px;border-bottom:1px solid #e5e9f0;vertical-align:top}th{background:#0D1D38;color:#F5B921}.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}.tag.pago{background:#d9f2e3;color:#14532d}.tag.reembolsado{background:#fde8d7;color:#7c2d12}.tag.bloqueado{background:#fbd5d5;color:#7f1d1d}.erro{color:#ff7b7b;font-weight:700}.ok{color:#7be2a8;font-weight:700}.escondido{display:none}.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<main>
+<div class="topo"><h1>🔎 Painel <span>Admin</span></h1><button class="cinza escondido" id="btn-sair" onclick="sair()">Sair</button></div>
+<p class="sub">Missão Detetive Júnior — gestão de acessos dos membros</p>
+<section id="tela-senha" class="card">
+<h2>Entrar no painel</h2>
+<label for="senha">Senha do admin</label>
+<input type="password" id="senha" placeholder="Senha do admin" autocomplete="current-password">
+<button style="margin-top:12px" onclick="entrar()">Entrar</button>
+<p id="msg-senha" class="erro"></p>
+</section>
+<section id="tela-painel" class="escondido">
+<div class="totais">
+<div class="total"><b id="t-leads">0</b>leads</div>
+<div class="total"><b id="t-pagos">0</b>pagos</div>
+<div class="total"><b id="t-reembolsos">0</b>reembolsos</div>
+</div>
+<div class="card">
+<h2>Buscar leads</h2>
+<div class="filtros">
+<div><label for="busca">Busca (telefone ou e-mail)</label><input id="busca" placeholder="Ex.: (11) 99999-9999 ou e-mail"></div>
+<div><label for="f-status">Status</label><select id="f-status"><option value="">Todos</option><option value="pago">Pago</option><option value="reembolsado">Reembolsado</option><option value="bloqueado">Bloqueado</option></select></div>
+<div><label for="f-plano">Plano</label><select id="f-plano"><option value="">Todos</option><option value="basico">Básico</option></select></div>
+<div><button onclick="carregar()">Buscar</button></div>
+</div>
+<p id="msg-lista"></p>
+<div style="overflow-x:auto"><table><thead><tr><th>Telefone</th><th>E-mail</th><th>Plano</th><th>Status</th><th>Upsells</th><th>Criado em</th><th>Ações</th></tr></thead><tbody id="linhas"></tbody></table></div>
+</div>
+<div class="card">
+<h2>Marcar vários como pagos</h2>
+<p>Cole telefones ou e-mails, um por linha, escolha o plano e salve tudo de uma vez.</p>
+<label for="lote-itens">Telefones ou e-mails (um por linha)</label>
+<textarea id="lote-itens" placeholder="(11) 99999-9999
+comprador@exemplo.com"></textarea>
+<label for="lote-plano">Plano</label>
+<select id="lote-plano"><option value="basico">Básico</option></select>
+<button style="margin-top:12px" onclick="salvarLote()">Salvar todos como pagos</button>
+<p id="msg-lote"></p>
+</div>
+</section>
+</main>
+<script>
+function api(url, opt){ return fetch(url, Object.assign({headers:{'Content-Type':'application/json'}}, opt||{})); }
+async function entrar(){
+  var msg=document.getElementById('msg-senha');
+  var r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({senha:document.getElementById('senha').value})});
+  var j=await r.json();
+  if(!r.ok||!j.ok){msg.textContent=j.erro||'Não foi possível entrar.';return;}
+  document.getElementById('tela-senha').classList.add('escondido');
+  document.getElementById('tela-painel').classList.remove('escondido');
+  document.getElementById('btn-sair').classList.remove('escondido');
+  carregar();
+}
+async function sair(){ await api('/api/admin/logout',{method:'POST'}); location.reload(); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+async function carregar(){
+  var q=new URLSearchParams({busca:document.getElementById('busca').value,status:document.getElementById('f-status').value,plano:document.getElementById('f-plano').value});
+  var r=await api('/api/admin/leads?'+q.toString());
+  var j=await r.json();
+  var msg=document.getElementById('msg-lista');
+  if(!r.ok||!j.ok){ msg.textContent=j.erro||'Erro ao carregar.'; msg.className='erro'; return; }
+  document.getElementById('t-leads').textContent=j.totais.leads;
+  document.getElementById('t-pagos').textContent=j.totais.pagos;
+  document.getElementById('t-reembolsos').textContent=j.totais.reembolsos;
+  msg.textContent=j.leads.length+' lead(s) encontrado(s).'; msg.className='ok';
+  document.getElementById('linhas').innerHTML=j.leads.map(function(l){
+    return '<tr><td>'+esc(l.telefone||'-')+'</td><td>'+esc(l.email||'-')+'</td><td>'+esc(l.plano||'-')+'</td><td><span class="tag '+esc(l.status)+'">'+esc(l.status)+'</span></td><td>'+esc((l.upsells||[]).join(', ')||'-')+'</td><td>'+esc((l.criado_em||'').slice(0,10))+'</td><td><button class="pequeno" onclick="acao(\''+l.id+'\',\'pago\')">Pago</button><button class="pequeno" onclick="acao(\''+l.id+'\',\'reembolsar\')">Reembolsar</button><button class="pequeno vermelho" onclick="acao(\''+l.id+'\',\'bloquear\')">Bloquear</button><button class="pequeno cinza" onclick="editar(\''+l.id+'\')">Editar</button><button class="pequeno vermelho" onclick="excluir(\''+l.id+'\')">Excluir</button></td></tr>';
+  }).join('');
+}
+async function acao(id, a){
+  var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:a,id:id})});
+  var j=await r.json();
+  if(!r.ok||!j.ok){alert(j.erro||'Erro na ação.');return;}
+  carregar();
+}
+async function excluir(id){ if(!confirm('Excluir este lead?'))return; await acao(id,'excluir'); }
+async function editar(id){
+  var plano=prompt('Novo plano (ex.: basico):');
+  if(plano===null)return;
+  var ups=prompt('Upsells separados por vírgula (ou vazio):');
+  if(ups===null)return;
+  var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'editar',id:id,plano:plano,upsells:ups.split(',').map(function(s){return s.trim();}).filter(Boolean)})});
+  var j=await r.json();
+  if(!r.ok||!j.ok){alert(j.erro||'Erro ao editar.');return;}
+  carregar();
+}
+async function salvarLote(){
+  var msg=document.getElementById('msg-lote');
+  var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'pago-lote',itens:document.getElementById('lote-itens').value,plano:document.getElementById('lote-plano').value})});
+  var j=await r.json();
+  if(!r.ok||!j.ok){msg.textContent=j.erro||'Erro ao salvar.';msg.className='erro';return;}
+  msg.textContent='Pronto: '+j.criados+' criado(s), '+j.atualizados+' atualizado(s), '+j.erros+' erro(s), de '+j.total+' linha(s).';
+  msg.className='ok';
+  document.getElementById('lote-itens').value='';
+  carregar();
+}
+(async function(){ var r=await api('/api/admin/login'); var j=await r.json(); if(j.admin){ document.getElementById('tela-senha').classList.add('escondido'); document.getElementById('tela-painel').classList.remove('escondido'); document.getElementById('btn-sair').classList.remove('escondido'); carregar(); } })();
+</script>
+</body>
+</html>
