@@ -25,8 +25,8 @@ h1 .vermelho{color:#D92B2B}
 .caixa-login h2{color:#fff;margin:0 0 6px;font-size:24px;text-align:center}
 .caixa-login .instrucao{text-align:center;color:rgba(255,255,255,.9);margin:4px 0 14px}
 label{display:block;font-weight:700;margin:8px 0 6px;color:#F5B921}
-input[type=tel]{width:100%;padding:16px;font-size:21px;border:2px solid #F5B921;border-radius:12px;background:#0D1D38;color:#fff;text-align:center}
-input[type=tel]::placeholder{color:rgba(255,255,255,.45)}
+input#telefone{width:100%;padding:16px;font-size:21px;border:2px solid #F5B921;border-radius:12px;background:#0D1D38;color:#fff;text-align:center}
+input#telefone::placeholder{color:rgba(255,255,255,.45)}
 button{background:#F5B921;color:#0D1D38;border:0;border-radius:12px;padding:16px 20px;font-size:19px;font-weight:800;cursor:pointer;margin-top:14px;width:100%}
 button:hover{filter:brightness(1.07)}
 button.sec{background:#D92B2B;color:#fff;width:auto;padding:10px 18px;font-size:15px;margin-top:0}
@@ -74,9 +74,9 @@ input[type=range]{width:100%;accent-color:#D92B2B}
 <div class="detectives" aria-hidden="true">🕵️‍♂️&nbsp;🔍&nbsp;🕵️‍♀️</div>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
-<p class="instrucao">Digite o número de celular usado na compra.<br><b>Não usamos senha nem e-mail.</b></p>
-<label for="telefone">Número de celular (com DDD)</label>
-<input type="tel" id="telefone" placeholder="(11) 99999-9999" autocomplete="tel">
+<p class="instrucao">Digite o número de celular ou o e-mail usado na compra.<br><b>Não usamos senha.</b></p>
+<label for="telefone">Telefone (com DDD) ou e-mail da compra</label>
+<input type="text" id="telefone" placeholder="(11) 99999-9999 ou e-mail" autocomplete="username">
 <button id="btn-entrar" onclick="entrar()">Entrar na área de membros</button>
 <p id="msg-login" class="erro"></p>
 <p class="aviso-login">🔒 O acesso é liberado pelo responsável após a aprovação do seu número.</p>
@@ -85,7 +85,7 @@ input[type=range]{width:100%;accent-color:#D92B2B}
 </section>
 <section id="tela-membros" class="membros escondido">
 <div class="topo"><h2>Bem-vindo(a), detetive! 🕵️</h2><button class="sec" onclick="sair()">Sair</button></div>
-<p class="muted" style="color:rgba(255,255,255,.85)">Logado com o celular: <b id="tel-logado"></b></p>
+<p style="color:rgba(255,255,255,.85)">Logado como: <b id="tel-logado"></b></p>
 <div class="card" id="card-continue"></div>
 <div class="card">
 <h2>Seu progresso geral</h2>
@@ -99,7 +99,6 @@ input[type=range]{width:100%;accent-color:#D92B2B}
 </section>
 </main>
 <script>
-var TELEFONES_APROVADOS = [];
 var LIVROS = [
 {n:"01",t:"100 Missões",p:110,arq:"01-100-missoes.pdf"},
 {n:"02",t:"50 Missões — Plano Básico",p:56,arq:"02-50-missoes-plano-basico.pdf"},
@@ -115,24 +114,41 @@ var LIVROS = [
 {n:"12",t:"Guia para Adultos e Progresso",p:7,arq:"12-guia-para-adultos-e-progresso.pdf"}
 ];
 var TOTAL = 461;
-function soDigitos(s){return (s||"").replace(/\D/g,"");}
 function prog(){try{return JSON.parse(localStorage.getItem("mdj_progresso")||"{}");}catch(e){return {};}}
 function salvarProg(p){localStorage.setItem("mdj_progresso",JSON.stringify(p));}
-function entrar(){
-  var tel = soDigitos(document.getElementById("telefone").value);
+async function entrar(){
+  var campo = document.getElementById("telefone").value.trim();
   var msg = document.getElementById("msg-login");
-  if(tel.length < 10){msg.textContent="Digite um número de celular válido, com DDD.";return;}
-  if(tel.length===10||tel.length===11){tel="55"+tel;}
-  if(TELEFONES_APROVADOS.indexOf(tel)===-1){msg.textContent="Este número ainda não foi aprovado. Aguarde a liberação do responsável após a confirmação da compra.";return;}
-  localStorage.setItem("mdj_telefone",tel); mostrarMembros();
+  var btn = document.getElementById("btn-entrar");
+  if(!campo){msg.textContent="Digite o telefone ou o e-mail da compra.";return;}
+  btn.disabled = true; btn.textContent = "Entrando...";
+  try{
+    var r = await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({identificador:campo})});
+    var j = await r.json();
+    if(!r.ok || !j.ok){ msg.textContent = j.erro || "Não foi possível entrar. Tente novamente."; return; }
+    mostrarMembros(j);
+  }catch(e){ msg.textContent = "Erro de conexão. Tente novamente."; }
+  finally{ btn.disabled = false; btn.textContent = "Entrar na área de membros"; }
 }
-function sair(){localStorage.removeItem("mdj_telefone");document.getElementById("tela-membros").classList.add("escondido");document.getElementById("tela-login").classList.remove("escondido");}
-function mostrarMembros(){
-  var tel=localStorage.getItem("mdj_telefone"); if(!tel) return;
-  document.getElementById("tel-logado").textContent=tel;
+async function sair(){
+  try{ await fetch("/api/logout",{method:"POST"}); }catch(e){}
+  document.getElementById("tela-membros").classList.add("escondido");
+  document.getElementById("tela-login").classList.remove("escondido");
+}
+function mostrarMembros(sessao){
+  var rotulo = (sessao && (sessao.telefone || sessao.email)) || "";
+  document.getElementById("tel-logado").textContent = rotulo;
   document.getElementById("tela-login").classList.add("escondido");
   document.getElementById("tela-membros").classList.remove("escondido");
   render();
+}
+async function verificarSessao(){
+  try{
+    var r = await fetch("/api/me");
+    var j = await r.json();
+    if(r.ok && j.ok){ mostrarMembros(j); return true; }
+  }catch(e){}
+  return false;
 }
 function render(){
   var p=prog(), lista=document.getElementById("lista-livros"), html="", feitas=0, ultimo=null;
@@ -153,7 +169,8 @@ function render(){
   else{c.innerHTML="<h2>Continue de onde parou</h2><p>Você ainda não começou nenhum livro. Que tal começar pelo <b>01 — 100 Missões</b>?</p>";}
 }
 function marcar(n,v){var p=prog();p[n]=parseInt(v,10);salvarProg(p);document.getElementById("rot-"+n).textContent=v;render();}
-if(localStorage.getItem("mdj_telefone")){mostrarMembros();}
+verificarSessao();
+setInterval(verificarSessao, 15*60*1000);
 </script>
 </body>
 </html>
