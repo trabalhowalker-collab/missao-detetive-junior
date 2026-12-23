@@ -5,34 +5,95 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Missão Detetive Júnior — Área de Membros</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#fff8e7;color:#2b2118}header{background:#1d3557;color:#fff;padding:28px 16px;text-align:center}header h1{margin:0;font-size:30px}header p{margin:8px 0 0;opacity:.9}main{max-width:900px;margin:0 auto;padding:20px 16px 60px}.card{background:#fff;border:2px solid #f2c14e;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.06)}h2{color:#1d3557}label{display:block;font-weight:700;margin:8px 0 4px}input[type=tel]{width:100%;padding:12px;font-size:18px;border:2px solid #1d3557;border-radius:10px}button{background:#e63946;color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:700;cursor:pointer;margin-top:12px}button.sec{background:#1d3557}button:disabled{background:#bbb;cursor:not-allowed}.barra{height:14px;background:#eee;border-radius:8px;overflow:hidden}.barra>div{height:100%;background:#2a9d8f}.livro{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}.livro b{font-size:17px}.muted{color:#666;font-size:14px}.aviso{background:#fff3cd;border:1px solid #f2c14e;border-radius:10px;padding:12px;margin:12px 0}.erro{color:#b00020;font-weight:700}.escondido{display:none}input[type=range]{width:100%}.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}</style>
+*{box-sizing:border-box}
+body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0D1D38;color:#fff;min-height:100vh}
+.estrelas{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.estrelas span{position:absolute;color:#F5B921}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:28px 16px 60px}
+.login{text-align:center;padding-top:14px}
+.selo{display:flex;align-items:center;justify-content:center;gap:10px}
+.selo .lupa{background:#F5B921;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.selo .clube{color:#F5B921;font-weight:800;letter-spacing:3px;font-size:15px}
+.gancho{color:#F5B921;font-weight:700;margin:18px 0 6px;font-size:17px}
+h1{font-size:44px;line-height:1.12;margin:6px 0 18px;font-weight:900}
+h1 .amarelo{color:#F5B921}
+h1 .vermelho{color:#D92B2B}
+.subtitulo{max-width:620px;margin:0 auto 10px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.92)}
+.selos-mini{color:#F5B921;font-weight:700;margin:14px 0 4px;font-size:15px}
+.detectives{font-size:44px;letter-spacing:8px;margin:10px 0 18px}
+.caixa-login{background:#12294D;border:2px solid #F5B921;border-radius:18px;padding:26px 24px;max-width:560px;margin:8px auto;text-align:left;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.caixa-login h2{color:#fff;margin:0 0 6px;font-size:24px;text-align:center}
+.caixa-login .instrucao{text-align:center;color:rgba(255,255,255,.9);margin:4px 0 14px}
+label{display:block;font-weight:700;margin:8px 0 6px;color:#F5B921}
+input[type=tel]{width:100%;padding:16px;font-size:21px;border:2px solid #F5B921;border-radius:12px;background:#0D1D38;color:#fff;text-align:center}
+input[type=tel]::placeholder{color:rgba(255,255,255,.45)}
+button{background:#F5B921;color:#0D1D38;border:0;border-radius:12px;padding:16px 20px;font-size:19px;font-weight:800;cursor:pointer;margin-top:14px;width:100%}
+button:hover{filter:brightness(1.07)}
+button.sec{background:#D92B2B;color:#fff;width:auto;padding:10px 18px;font-size:15px;margin-top:0}
+button:disabled{background:#5a6b8a;color:#cdd6e4;cursor:not-allowed}
+.erro{color:#ff7b7b;font-weight:700;text-align:center;min-height:20px;margin:10px 0 0}
+.aviso-login{text-align:center;color:rgba(255,255,255,.85);font-size:14px;margin:10px 0 0}
+.rodape{text-align:center;color:rgba(255,255,255,.6);font-size:13px;margin-top:22px}
+.card{background:#fff;color:#2b2118;border:2px solid #F5B921;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.card h2{color:#0D1D38}
+.muted{color:#666;font-size:14px}
+.barra{height:14px;background:#e8ecf3;border-radius:8px;overflow:hidden}
+.barra>div{height:100%;background:#F5B921}
+.livro{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.livro b{font-size:17px}
+.aviso{background:#fff3cd;border:1px solid #F5B921;border-radius:10px;padding:12px;margin:12px 0;color:#2b2118}
+.escondido{display:none}
+input[type=range]{width:100%;accent-color:#D92B2B}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.topo h2{color:#fff}
+.membros h2.titulo-secao{color:#fff}
+.membros>p{color:rgba(255,255,255,.85)}
+@media(max-width:600px){h1{font-size:32px}.detectives{font-size:34px}}
+</style>
 </head>
 <body>
-<header>
-<h1>Missão Detetive Júnior</h1>
-<p>Área de membros — atividades imprimíveis para crianças</p>
-</header>
+<div class="estrelas" aria-hidden="true">
+<span style="top:6%;left:8%;font-size:16px">★</span>
+<span style="top:12%;right:10%;font-size:22px">★</span>
+<span style="top:22%;left:4%;font-size:12px">★</span>
+<span style="top:30%;right:5%;font-size:14px">★</span>
+<span style="top:44%;left:7%;font-size:20px">★</span>
+<span style="top:52%;right:8%;font-size:12px">★</span>
+<span style="top:64%;left:5%;font-size:14px">★</span>
+<span style="top:74%;right:6%;font-size:18px">★</span>
+<span style="top:18%;left:22%;font-size:11px">★</span>
+<span style="top:38%;right:20%;font-size:11px">★</span>
+</div>
 <main>
-<section id="tela-login" class="card">
+<section id="tela-login" class="login">
+<div class="selo"><span class="lupa">🔍</span><span class="clube">CLUBE DE INVESTIGAÇÃO</span></div>
+<p class="gancho">Quando você tira a tela, ele briga?</p>
+<h1>100 missões secretas<br>para o seu filho <span class="amarelo">pensar,<br>observar e se divertir</span><br><span class="vermelho">sem telas</span></h1>
+<p class="subtitulo">Missão Detetive Júnior é um caderno imprimível de casos, pistas e mensagens em código para crianças de <b>5 a 10 anos</b>. Você imprime uma ficha, e a aventura dura de 10 a 20 minutos.</p>
+<p class="selos-mini">📚 12 livros &nbsp;•&nbsp; 461 páginas &nbsp;•&nbsp; 100% sem telas</p>
+<div class="detectives" aria-hidden="true">🕵️‍♂️&nbsp;🔍&nbsp;🕵️‍♀️</div>
+<div class="caixa-login">
 <h2>Entrar na área de membros</h2>
-<p>Digite o número de celular usado na compra. <b>Não usamos senha nem e-mail:</b> o acesso é liberado pelo responsável após a aprovação do seu número.</p>
+<p class="instrucao">Digite o número de celular usado na compra.<br><b>Não usamos senha nem e-mail.</b></p>
 <label for="telefone">Número de celular (com DDD)</label>
 <input type="tel" id="telefone" placeholder="(11) 99999-9999" autocomplete="tel">
-<button id="btn-entrar" onclick="entrar()">Entrar</button>
+<button id="btn-entrar" onclick="entrar()">Entrar na área de membros</button>
 <p id="msg-login" class="erro"></p>
-<p class="muted">Se o seu número ainda não foi aprovado, você verá um aviso e deverá aguardar a liberação do responsável.</p>
+<p class="aviso-login">🔒 O acesso é liberado pelo responsável após a aprovação do seu número.</p>
+</div>
+<p class="rodape">Missão Detetive Júnior — Área de membros • Atividades imprimíveis para crianças</p>
 </section>
-<section id="tela-membros" class="escondido">
-<div class="topo"><h2>Bem-vindo(a), detetive!</h2><button class="sec" onclick="sair()">Sair</button></div>
-<p class="muted">Logado com o celular: <b id="tel-logado"></b></p>
+<section id="tela-membros" class="membros escondido">
+<div class="topo"><h2>Bem-vindo(a), detetive! 🕵️</h2><button class="sec" onclick="sair()">Sair</button></div>
+<p class="muted" style="color:rgba(255,255,255,.85)">Logado com o celular: <b id="tel-logado"></b></p>
 <div class="card" id="card-continue"></div>
 <div class="card">
 <h2>Seu progresso geral</h2>
 <div class="barra"><div id="barra-geral" style="width:0%"></div></div>
 <p><b id="pct-geral">0%</b> concluído — <span id="pag-geral">0 de 461 páginas</span> (12 livros)</p>
 </div>
-<h2>Os 12 livros</h2>
-<p class="muted">Marque as páginas já feitas em cada livro para acompanhar o progresso. Os arquivos em PDF serão liberados para download assim que forem enviados pelo responsável.</p>
+<h2 class="titulo-secao">Os 12 livros</h2>
+<p>Marque as páginas já feitas em cada livro para acompanhar o progresso. Os arquivos em PDF serão liberados para download assim que forem enviados pelo responsável.</p>
 <div id="lista-livros"></div>
 <div class="aviso"><b>Atenção:</b> os 12 PDFs (461 páginas no total) ainda não foram enviados para esta área. Assim que o responsável fizer o upload, o botão de download de cada livro será ativado.</div>
 </section>
