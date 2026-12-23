@@ -1,0 +1,63 @@
+// POST /api/hotmart?hottok=... — webhook da Hotmart.
+// Valida o hottok e trata: compra aprovada (libera e grava plano e upsell),
+// reembolso e chargeback (bloqueiam o acesso) e cancelamento (bloqueia).
+// Compra repetida não duplica o registro: busca por telefone ou e-mail e atualiza.
+// Observação: o tratamento de reembolso/chargeback aqui é operacional, para os
+// eventos que a Hotmart reportar (outros meios de pagamento). No Pix não há reembolso.
+const lib = require('./_lib');
+
+function extrairContato(dados) {
+  const comprador = (dados && (dados.buyer || dados.comprador)) || {};
+  const email = lib.normalizarEmail(comprador.email || dados.email || '');
+  let tel = lib.soDigitos(comprador.phone || comprador.checkout_phone || comprador.phone_checkout_number || dados.telefone || dados.phone || '');
+  if (tel.length === 10 || tel.length === 11) tel = '55' + tel;
+  return { email: email || null, telefone: tel || null };
+}
+
+function nomePlano(dados) {
+  const produto = (dados && (dados.product || dados.produto)) || {};
+  return String(produto.name || produto.nome || 'basico');
+}
+
+module.exports = async (req, res) => {
+  if (req.method !== 'POST') return lib.json(res, 405, { ok: false, erro: 'Método não permitido.' });
+  const hottok = req.query.hottok || req.query.HOTTOK || '';
+  if (!process.env.HOTMART_HOTTOK || !lib.compararSeguro(hottok, process.env.HOTMART_HOTTOK)) {
+    return lib.json(res, 401, { ok: false, erro: 'hottok inválido.' });
+  }
+  const corpo = await lib.lerCorpo(req);
+  const evento = String(corpo.event || corpo.evento || '').toUpperCase();
+  const dados = corpo.data || corpo.dados || {};
+  const sb = lib.supabase();
+  if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
+  const contato = extrairContato(dados);
+  if (!contato.email && !contato.telefone) return lib.json(res, 400, { ok: false, erro: 'Sem telefone ou e-mail no evento.' });
+  let status = null;
+  if (evento === 'PURCHASE_APPROVED' || evento === 'PURCHASE_COMPLETE' || evento === 'PURCHASE_APROVADA') status = 'pago';
+  else if (evento === 'PURCHASE_REFUNDED' || evento === 'PURCHASE_REEMBOLSADA') status = 'reembolsado';
+  else if (evento === 'PURCHASE_CHARGEBACK' || evento === 'PURCHASE_CANCELED' || evento === 'PURCHASE_CANCELADA') status = 'bloqueado';
+  else return lib.json(res, 200, { ok: true, ignorado: true, evento });
+  // Busca registro existente por telefone ou e-mail.
+  let existente = null;
+  if (contato.telefone) {
+    const r = await sb.from('acessos').select('*').eq('telefone', contato.telefone).maybeSingle();
+    existente = r.data || null;
+  }
+  if (!existente && contato.email) {
+    const r = await sb.from('acessos').select('*').eq('email', contato.email).maybeSingle();
+    existente = r.data || null;
+  }
+  const plano = nomePlano(dados);
+  const agora = new Date().toISOString();
+  if (existente) {
+    const upsells = Array.isArray(existente.upsells) ? existente.upsells.slice() : [];
+    let novoPlano = existente.plano || plano;
+    if (status === 'pago' && plano && plano !== 'basico' && plano !== existente.plano && !upsells.includes(plano)) upsells.push(plano);
+    const { error } = await sb.from('acessos').update({ status, plano: novoPlano, upsells, origem: 'hotmart', atualizado_em: agora }).eq('id', existente.id);
+    if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao atualizar o acesso.' });
+    return lib.json(res, 200, { ok: true, evento, id: existente.id, status });
+  }
+  const { data, error } = await sb.from('acessos').insert({ telefone: contato.telefone, email: contato.email, plano, status, upsells: [], origem: 'hotmart' }).select('id').single();
+  if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao gravar o acesso.' });
+  return lib.json(res, 200, { ok: true, evento, id: data.id, status });
+};
