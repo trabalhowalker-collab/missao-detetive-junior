@@ -14,9 +14,13 @@ function extrairContato(dados) {
   return { email: email || null, telefone: tel || null };
 }
 
+// Planos basico e completo liberam os mesmos 12 livros; a diferença é só o preço pago.
+// Normaliza o nome do produto/plano que vem da Hotmart para 'basico' ou 'completo'.
 function nomePlano(dados) {
   const produto = (dados && (dados.product || dados.produto)) || {};
-  return String(produto.name || produto.nome || 'basico');
+  const nome = String(produto.name || produto.nome || dados.plano || dados.plan || 'basico').toLowerCase();
+  if (nome.includes('complet')) return 'completo';
+  return 'basico';
 }
 
 module.exports = async (req, res) => {
@@ -52,7 +56,7 @@ module.exports = async (req, res) => {
   if (existente) {
     const upsells = Array.isArray(existente.upsells) ? existente.upsells.slice() : [];
     let novoPlano = existente.plano || plano;
-    if (status === 'pago' && plano && plano !== 'basico' && plano !== existente.plano && !upsells.includes(plano)) upsells.push(plano);
+    if (status === 'pago' && plano !== 'basico' && plano !== existente.plano && !upsells.includes(plano)) upsells.push(plano);
     const { error } = await sb.from('acessos').update({ status, plano: novoPlano, upsells, origem: 'hotmart', atualizado_em: agora }).eq('id', existente.id);
     if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao atualizar o acesso.' });
     return lib.json(res, 200, { ok: true, evento, id: existente.id, status });
