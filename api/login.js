@@ -1,5 +1,6 @@
 // POST /api/login — entra direto, sem senha e sem link novo, se o telefone ou e-mail estiver liberado.
 // Somente LEITURA no banco: o login nunca grava nada (a prévia de link do WhatsApp não grava nada).
+// Acesso temporário: se expira_em estiver no passado, o login é negado mesmo com status pago.
 const lib = require('./_lib');
 
 module.exports = async (req, res) => {
@@ -23,7 +24,10 @@ module.exports = async (req, res) => {
   if (!data || data.status !== 'pago') {
     return lib.json(res, 403, { ok: false, erro: 'Este telefone ou e-mail ainda não foi aprovado. Aguarde a liberação do responsável após a confirmação da compra.' });
   }
-  const sessao = { v: 1, id: data.id, tel: data.telefone || null, email: data.email || null, plano: data.plano || null, verificadoEm: Date.now() };
+  if (data.expira_em && Date.parse(data.expira_em) <= Date.now()) {
+    return lib.json(res, 403, { ok: false, erro: 'Seu acesso temporário expirou. Efetue o pagamento para liberar o acesso completo.' });
+  }
+  const sessao = { v: 1, id: data.id, tel: data.telefone || null, email: data.email || null, plano: data.plano || null, tipo_acesso: data.tipo_acesso || 'permanente', expira_em: data.expira_em || null, verificadoEm: Date.now() };
   res.setHeader('Set-Cookie', lib.cookieSessao(lib.assinar(sessao), 30 * 24 * 3600));
-  return lib.json(res, 200, { ok: true, plano: data.plano || null, telefone: data.telefone || null, email: data.email || null });
+  return lib.json(res, 200, { ok: true, plano: data.plano || null, telefone: data.telefone || null, email: data.email || null, tipo_acesso: data.tipo_acesso || 'permanente', expira_em: data.expira_em || null });
 };
