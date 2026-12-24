@@ -26,6 +26,7 @@
 .login button.entrar{width:100%;margin-top:14px;padding:16px;font-size:18px;font-weight:800;background:#F5B921;color:#0D1D38;border:0;border-radius:12px}
 .login .aviso{color:#e8ecf3;font-size:14px;margin:14px 0 0}
 .login .erro{color:#ff8f8f;font-weight:700;min-height:20px;margin:10px 0 0}
+.login .ajuda{color:#e8ecf3;font-size:14px;margin:10px 0 0}.login .ajuda a{color:#F5B921;font-weight:700}
 .login footer{margin-top:26px;color:#c6d0e0;font-size:13px}
 .escondido{display:none!important}
 .membros{background:#0A0A0E;min-height:100vh;color:#fff}
@@ -70,6 +71,7 @@
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:4px 2px 12px}
 .grade .cartaz{flex:1 1 auto}
 .rodape{padding:26px 28px;color:#b9c0cf;font-size:14px;text-align:center}
+.rodape a{color:#F5B921;font-weight:700}.secao p.sub a{color:#F5B921;font-weight:700}
 @media(max-width:760px){
 html,body{overflow-x:clip}
 .login{padding:22px 14px 32px}.login h1{font-size:30px}.login p.sub{font-size:15px}.login .caixa-login{padding:18px 14px}.login input#telefone{font-size:18px}.login button.entrar{font-size:17px}
@@ -97,12 +99,13 @@ html,body{overflow-x:clip}
 <div class="detetives">🕵️‍♂️ 🔍 🕵️‍♀️</div>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
-<p>Digite o número de celular ou e-mail usado na compra.<br><b>Não usamos senha.</b></p>
+<p>Digite o número de celular ou e-mail usado na compra.<br><b>Sem senha — você entra na hora</b> e já baixa o livro de 30 atividades para colorir e investigar.</p>
 <label for="telefone">Telefone (com DDD) ou e-mail da compra</label>
 <input id="telefone" type="text" placeholder="(11) 99999-9999 ou e-mail" autocomplete="off">
 <button class="entrar" onclick="entrar()">Entrar na área de membros</button>
 <div class="erro" id="erro"></div>
-<div class="aviso">🔒 O acesso é liberado pelo responsável após a aprovação do seu número.</div>
+<div class="aviso">💡 É simples: clique no link, digite seu telefone, sem senha, clique em Baixar PDF e imprima em casa.</div>
+<div class="ajuda">Problemas com o PDF? <a href="https://wa.me/5563981448465" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</div>
 </div>
 <footer>Missão Detetive Júnior — Área de membros • Atividades imprimíveis para crianças</footer>
 </div>
@@ -114,8 +117,8 @@ html,body{overflow-x:clip}
 <section class="hero"><div class="hero-capa"></div><div class="hero-in"><span class="selo">🕵️ CLUBE DE INVESTIGAÇÃO</span><h2>MISSÃO DETETIVE JÚNIOR</h2><p>100 missões secretas, 6 bônus, 30 atividades para colorir e investigar e um guia para adultos: 13 livros imprimíveis para o seu filho pensar, observar e se divertir sem telas.</p><div class="meta">13 livros • 492 páginas • 100% sem telas • Crianças de 5 a 10 anos</div><button class="continuar" onclick="document.getElementById('destaque').scrollIntoView({behavior:'smooth'})">▶ Continuar a investigação</button></div></section>
 <div class="aviso-temp escondido" id="aviso-temp"></div>
 <section class="secao" id="destaque"><h3>Em destaque</h3><p class="sub">Os 13 livros da coleção, prontos para baixar e imprimir.</p><div class="setas"><button onclick="rolar(-1)" aria-label="Anterior">‹</button><button onclick="rolar(1)" aria-label="Próximo">›</button></div><div class="carrossel" id="carrossel"></div></section>
-<section class="secao" id="todos"><h3>Todos os livros</h3><p class="sub">Baixe o PDF de cada livro e imprima quando quiser.</p><div class="grade" id="grade"></div></section>
-<footer class="rodape">Pagamento único, acesso vitalício.</footer>
+<section class="secao" id="todos"><h3>Todos os livros</h3><p class="sub">Clique em Baixar PDF e imprima em casa. Se o PDF não abrir ou der problema, <a href="https://wa.me/5563981448465" target="_blank" rel="noopener">fale com a gente no WhatsApp</a>.</p><div class="grade" id="grade"></div></section>
+<footer class="rodape">Pagamento único, acesso vitalício.<br>Problemas com o PDF? <a href="https://wa.me/5563981448465" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</footer>
 </div>
 </div>
 </div>
@@ -142,13 +145,12 @@ function cartao(l){return '<article class="cartaz"><img src="'+l.capa+'" alt="Ca
 function renderizar(lista){lista=lista||LIVROS;document.getElementById('carrossel').innerHTML=lista.map(cartao).join('');document.getElementById('grade').innerHTML=lista.map(cartao).join('')}
 function filtrar(){var q=(document.getElementById('busca').value||'').toLowerCase();renderizar(LIVROS.filter(function(l){return l.titulo.toLowerCase().indexOf(q)>-1}))}
 function rolar(d){document.getElementById('carrossel').scrollBy({left:d*480,behavior:'smooth'})}
-function horasRestantes(expira){var ms=new Date(expira).getTime()-Date.now();if(ms<=0)return 0;return Math.max(1,Math.ceil(ms/3600000))}
 function mostrarMembros(){
 document.getElementById('tela-login').classList.add('escondido');
 document.getElementById('tela-membros').classList.remove('escondido');
 document.getElementById('quem').textContent='Logado como: '+(SESSAO.identificador||SESSAO.telefone||SESSAO.tel||SESSAO.email);
 var aviso=document.getElementById('aviso-temp');
-if(SESSAO.tipo_acesso==='temporario'&&SESSAO.expira_em){aviso.textContent='⏳ Acesso temporário: o seu acesso expira em '+horasRestantes(SESSAO.expira_em)+' horas. Baixe o livro de 30 atividades agora e efetue o pagamento para liberar os outros 12 livros. O acesso pago é vitalício, sem expiração.';aviso.classList.remove('escondido')}else{aviso.classList.add('escondido')}
+if(SESSAO.tipo_acesso==='temporario'&&SESSAO.expira_em){aviso.textContent='⏳ Você está no acesso de teste: baixe o livro de 30 atividades agora e efetue o pagamento para liberar os outros 12 livros. O acesso pago é vitalício, sem expiração.';aviso.classList.remove('escondido')}else{aviso.classList.add('escondido')}
 renderizar();
 if(window.fbq){fbq('track','ViewContent')}
 }
@@ -160,7 +162,7 @@ if(!v){erro.textContent='Digite o telefone ou e-mail da compra.';return}
 try{
 var r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identificador:v})});
 var j=await r.json();
-if(!r.ok||!j.ok){erro.textContent=j.erro||'Este telefone ou e-mail ainda não foi aprovado. Aguarde a liberação do responsável ou fale com o suporte.';return}
+if(!r.ok||!j.ok){erro.textContent=j.erro||'Não encontramos esse telefone ou e-mail. Confira o número digitado e tente de novo.';return}
 SESSAO=j.sessao||j;
 mostrarMembros();
 }catch(e){erro.textContent='Não foi possível entrar agora. Tente novamente.'}
