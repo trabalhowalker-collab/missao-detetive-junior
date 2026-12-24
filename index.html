@@ -9,7 +9,7 @@
 .login{min-height:100vh;background:#0D1D38;color:#fff;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px;position:relative;overflow:hidden;text-align:center}
 .login .estrelas{position:absolute;inset:0;pointer-events:none;font-size:22px;color:#F5B921}
 .login .estrelas span{position:absolute}
-.login .estrelas span:nth-child(1){top:12%;left:8%}.login .estrelas span:nth-child(2){top:22%;right:10%}.login .estrelas span:nth-child(3){top:52%;left:4%}.login .estrelas span:nth-child(4){top:62%;right:5%}.login .estrelas span:nth-child(5){top:82%;left:15%}.login .estrelas span:nth-child(6){top:88%;right:15%}
+.login .estrelas span:nth-child(1){top:12%;left:8%}.login .estrelas span:nth-child(2){top:22%;right:10%}.login .estrelas span:nth-child(3){top:52%;left:4%}.login .estrelas span:nth-child(4){top:62%;right:5%}.login .estrelas span:nth-child(5){top:82%;left:15%}.login .estrelas span:nth-child(6){top:88%;right:14%}
 .login .topo{display:flex;align-items:center;gap:8px;color:#F5B921;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px}
 .login .topo .lupa{background:#F5B921;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:21px}
 .login .gancho{color:#F5B921;font-weight:800;margin:20px 0 8px;font-size:17px}
@@ -30,108 +30,91 @@
 .escondido{display:none!important}
 .membros{background:#0A0A0E;min-height:100vh;color:#fff}
 .app{display:flex}
-.rail{width:76px;background:#0A0A0E;border-right:1px solid #232329;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:18px;position:fixed;top:0;bottom:0;left:0;z-index:5}
+.rail{width:76px;background:#0A0A0E;border-right:1px solid #232329;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 0;position:sticky;top:0;height:100vh}
 .rail .rail-logo{font-size:26px}
-.rail a{color:#fff;text-decoration:none;font-size:22px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.rail a{color:#fff;text-decoration:none;font-size:22px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:10px}
 .rail a span{font-size:11px}
-.rail a.sair{color:#ff6b6b;margin-top:auto}
-.conteudo{flex:1;margin-left:76px;min-width:0}
-.topbar{position:sticky;top:0;z-index:10;background:#0A0A0E;border-bottom:1px solid #232329;display:flex;align-items:center;gap:14px;padding:10px 18px;height:56px}
-.brand{font-weight:800;font-size:17px;display:flex;align-items:center;gap:8px}
-.brand .lupa{background:#F5B921;color:#0D1D38;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
-.busca{flex:1;max-width:420px;margin:0 auto}
-.busca input{width:100%;padding:9px 14px;border-radius:20px;border:1px solid #333;background:#141419;color:#fff;font-size:14px}
-.usuario{display:flex;align-items:center;gap:10px;margin-left:auto}
-.usuario .avatar{font-size:26px}
-.usuario .quem{font-size:13px;color:#c6d0e0;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.usuario button{background:#D92B2B;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:800}
-.hero{position:relative;overflow:hidden;background:#0D1D38;padding:0}
+.conteudo{flex:1;min-width:0;padding-bottom:24px}
+.topbar{position:sticky;top:0;z-index:20;height:56px;background:#0A0A0E;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid #232329}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.brand .lupa{display:inline-flex;align-items:center;justify-content:center;background:#F5B921;border-radius:50%;width:30px;height:30px;font-size:17px}
+.busca{flex:1;display:flex;justify-content:center}
+.busca input{width:100%;max-width:460px;padding:9px 16px;border-radius:999px;border:1px solid #232329;background:#141419;color:#fff;font-size:15px}
+.topbar .quem{display:flex;align-items:center;gap:10px;font-size:14px;color:#c6d0e0;white-space:nowrap}
+.topbar .avatar{font-size:22px}
+.topbar button.sair{background:#D92B2B;color:#fff;border:0;border-radius:8px;padding:8px 12px;font-weight:700}
+.hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#0D1D38 0%,#0D1D38 42%,#D92B2B 100%);padding:34px 28px 30px}
+.hero::after{content:'';position:absolute;right:0;top:0;bottom:0;width:42%;background:url('capas-novas/01-capa-nova.jpg') right center/cover;opacity:.92}
+.hero .hero-in{position:relative;z-index:2;max-width:640px}
+.hero .selo{display:inline-block;background:#F5B921;color:#0D1D38;font-weight:800;font-size:13px;letter-spacing:1px;border-radius:999px;padding:6px 12px;margin-bottom:12px}
+.hero h2{font-size:40px;line-height:1.08;margin:0 0 10px;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+.hero p{font-size:16px;line-height:1.5;color:#eef1f6;margin:0 0 14px;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.hero .meta{font-weight:700;color:#F5B921;margin:0 0 18px}
+.hero button.continuar{background:#F5B921;color:#0D1D38;border:0;border-radius:12px;padding:14px 22px;font-size:17px;font-weight:800}
 .hero-capa{display:none}
-.hero-texto{padding:44px 28px 36px;max-width:760px}
-.hero-texto .selo{color:#F5B921;font-weight:800;letter-spacing:2px;font-size:13px;text-transform:uppercase}
-.hero-texto h2{font-size:46px;line-height:1.05;margin:10px 0;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.hero-texto p{color:#e8ecf3;font-size:17px;line-height:1.55;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.hero-texto .meta{color:#F5B921;font-weight:800}
-.btn-hero{display:inline-block;background:#F5B921;color:#0D1D38;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:10px;margin-top:12px}
-.aviso-temp{display:none;background:#F5B921;color:#0D1D38;font-weight:800;text-align:center;padding:12px 16px;font-size:15px}
-.secao{padding:26px 28px 8px}
+.aviso-temp{background:#F5B921;color:#0D1D38;font-weight:700;padding:12px 18px;font-size:15px;line-height:1.45}
+.secao{padding:22px 28px 6px}
 .secao h3{font-size:22px;margin:0 0 4px}
-.secao p{color:#9aa3b2;margin:0 0 14px}
-.carrossel-wrap{position:relative}
-.carrossel{display:flex;gap:16px;overflow-x:auto;padding:6px 2px 14px;scroll-behavior:smooth;scroll-snap-type:x mandatory}
-.cartaz{flex:0 0 220px;scroll-snap-align:start;background:#141419;border:1px solid #232329;border-radius:14px;overflow:hidden}
+.secao p.sub{color:#b9c0cf;margin:0 0 16px;font-size:15px}
+.carrossel{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scroll-behavior:smooth}
+.carrossel::-webkit-scrollbar{height:8px}.carrossel::-webkit-scrollbar-thumb{background:#232329;border-radius:8px}
+.setas{display:flex;gap:8px;margin:0 0 10px}
+.setas button{background:#141419;color:#fff;border:1px solid #232329;border-radius:50%;width:38px;height:38px;font-size:18px}
+.cartaz{flex:0 0 230px;background:#141419;border:1px solid #232329;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .cartaz img{width:100%;aspect-ratio:210/297;object-fit:cover;display:block;background:#0D1D38}
-.cartaz .corpo{padding:12px}
-.cartaz h4{margin:0 0 4px;font-size:15px;line-height:1.3}
-.cartaz .paginas{color:#9aa3b2;font-size:13px;margin:0 0 10px}
-.btn-baixar{display:block;text-align:center;background:#D92B2B;color:#fff;text-decoration:none;font-weight:800;padding:11px;border-radius:9px}
-.btn-bloqueado{display:block;text-align:center;background:#2a2a31;color:#9aa3b2;font-weight:800;padding:11px;border-radius:9px}
-.seta{position:absolute;top:38%;background:rgba(0,0,0,.65);color:#fff;border:1px solid #444;border-radius:50%;width:38px;height:38px;font-size:20px;z-index:2}
-.seta.esq{left:6px}.seta.dir{right:6px}
-.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:0 28px 30px}
-.rodape{color:#9aa3b2;text-align:center;padding:18px;font-size:14px;border-top:1px solid #232329}
-@media(max-width:760px){html,body{overflow-x:clip}.login h1{font-size:30px}.login input#telefone{font-size:18px}.login button.entrar{font-size:17px}.rail{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:58px;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid #232329;padding:6px 0}.rail .rail-logo{display:none}.rail a.sair{margin-top:0}.conteudo{margin-left:0;padding-bottom:90px}.topbar{flex-wrap:wrap;height:auto;padding:8px 12px;gap:8px}.brand{font-size:12px;min-width:0}.brand .lupa{width:26px;height:26px;font-size:15px}.busca{order:3;flex:1 1 100%;max-width:none}.usuario .avatar{font-size:22px}.usuario .quem{display:none}.usuario button{padding:7px 10px}.hero-capa{display:block;width:100%;height:170px;object-fit:cover;object-position:center 18%}.hero-texto{padding:22px 18px 26px}.hero-texto h2{font-size:30px}.btn-hero{display:block;text-align:center}.cartaz{flex-basis:210px}.grade{grid-template-columns:1fr;padding:0 18px 24px}.secao{padding:20px 18px 6px}.btn-baixar,.btn-bloqueado{padding:14px;font-size:15px}}
+.cartaz .info{padding:12px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cartaz .titulo{font-weight:800;font-size:15px;line-height:1.3}
+.cartaz .paginas{color:#b9c0cf;font-size:13px}
+.btn-baixar{display:block;text-align:center;background:#D92B2B;color:#fff;text-decoration:none;font-weight:800;padding:12px;border-radius:10px;margin-top:auto}
+.btn-bloqueado{display:block;text-align:center;background:#2a2a31;color:#b9c0cf;font-weight:700;padding:12px;border-radius:10px;margin-top:auto}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;padding:4px 2px 12px}
+.grade .cartaz{flex:1 1 auto}
+.rodape{padding:26px 28px;color:#b9c0cf;font-size:14px;text-align:center}
+@media(max-width:760px){
+html,body{overflow-x:clip}
+.login{padding:22px 14px 32px}.login h1{font-size:30px}.login p.sub{font-size:15px}.login .caixa-login{padding:18px 14px}.login input#telefone{font-size:18px}.login button.entrar{font-size:17px}
+.rail{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:58px;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid #232329;padding:0;z-index:30}
+.rail .rail-logo{display:none}
+.conteudo{padding-bottom:78px}
+.topbar{flex-wrap:wrap;height:auto;padding:10px 12px;gap:8px}.brand{font-size:12px}.busca{order:3;flex:1 1 100%}.busca input{max-width:none}.topbar .quem{font-size:12px}
+.hero{padding:0 0 22px;background:#0D1D38}.hero::after{display:none}.hero-capa{display:block;height:170px;background:url('capas-novas/01-capa-nova.jpg') center 18%/cover}.hero .hero-in{padding:18px 16px 0}.hero h2{font-size:30px}.hero p{font-size:15px}.hero button.continuar{width:100%}
+.secao{padding:18px 14px 4px}.secao h3{font-size:19px}
+.carrossel{gap:10px}.cartaz{flex-basis:210px}
+.grade{grid-template-columns:1fr;gap:14px}
+.btn-baixar{padding:14px;font-size:15px}
+.rodape{padding:20px 14px}
+}
 </style>
 </head>
 <body>
-<main id="tela-login" class="login">
-<div class="estrelas" aria-hidden="true"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
-<div class="topo"><span class="lupa">🔍</span> CLUBE DE INVESTIGAÇÃO</div>
-<p class="gancho">Quando você tira a tela, ele briga.</p>
+<div class="login" id="tela-login">
+<div class="estrelas"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+<div class="topo"><span class="lupa">🔍</span> Clube de Investigação</div>
+<div class="gancho">Quando você tira a tela, ele briga.</div>
 <h1>100 missões secretas para o seu filho <span class="amarelo">pensar,</span> observar e se divertir <span class="vermelho">sem telas</span></h1>
 <p class="sub">Missão Detetive Júnior é um caderno imprimível de casos, pistas e mensagens em código para crianças de 5 a 10 anos. Você imprime uma ficha, e a aventura dura de 10 a 20 minutos.</p>
-<p class="meta">★ 13 livros • 492 páginas • 100% sem telas</p>
-<p class="detetives">🕵️‍♂️ 🔍 🕵️‍♀️</p>
+<div class="meta">★ 13 livros • 492 páginas • 100% sem telas</div>
+<div class="detetives">🕵️‍♂️ 🔍 🕵️‍♀️</div>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
 <p>Digite o número de celular ou e-mail usado na compra.<br><b>Não usamos senha.</b></p>
 <label for="telefone">Telefone (com DDD) ou e-mail da compra</label>
-<input id="telefone" type="text" placeholder="(11) 99999-9999 ou e-mail" autocomplete="tel" inputmode="tel">
+<input id="telefone" type="text" placeholder="(11) 99999-9999 ou e-mail" autocomplete="off">
 <button class="entrar" onclick="entrar()">Entrar na área de membros</button>
-<p class="erro" id="msg-erro"></p>
-<p class="aviso">🔒 O acesso é liberado pelo responsável após a aprovação do seu número.</p>
+<div class="erro" id="erro"></div>
+<div class="aviso">🔒 O acesso é liberado pelo responsável após a aprovação do seu número.</div>
 </div>
 <footer>Missão Detetive Júnior — Área de membros • Atividades imprimíveis para crianças</footer>
-</main>
-<div id="tela-membros" class="membros escondido">
+</div>
+<div class="membros escondido" id="tela-membros">
 <div class="app">
-<nav class="rail" aria-label="Navegação da área de membros">
-<span class="rail-logo">🔍</span>
-<a href="#inicio" title="Início">🏠<span>Início</span></a>
-<a href="#livros" title="Livros">📚<span>Livros</span></a>
-<a href="#" class="sair" onclick="sair();return false;" title="Sair">🚪<span>Sair</span></a>
-</nav>
+<nav class="rail"><div class="rail-logo">🔍</div><a href="#" onclick="return false">🏠<span>Início</span></a><a href="#destaque" onclick="return false">⭐<span>Destaque</span></a><a href="#todos" onclick="return false">📚<span>Livros</span></a></nav>
 <div class="conteudo">
-<header class="topbar">
-<div class="brand"><span class="lupa">🔍</span>&nbsp;MISSÃO DETETIVE JÚNIOR</div>
-<div class="busca"><input id="busca" type="search" placeholder="Buscar livro..." oninput="filtrar()"></div>
-<div class="usuario"><span class="avatar">🕵️</span><span class="quem" id="quem"></span><button onclick="sair()">Sair</button></div>
-</header>
-<section class="hero" id="inicio">
-<img class="hero-capa" src="capas-novas/01-capa-nova.jpg" alt="Capa do livro 100 Missões">
-<div class="hero-texto">
-<span class="selo">🕵️ CLUBE DE INVESTIGAÇÃO</span>
-<h2>MISSÃO DETETIVE JÚNIOR</h2>
-<p>100 missões secretas, 6 bônus, 30 atividades para colorir e investigar e um guia para adultos: 13 livros imprimíveis para crianças de 5 a 10 anos pensarem, observarem e se divertirem sem telas.</p>
-<p class="meta">13 livros • 492 páginas • 100% sem telas • Crianças de 5 a 10 anos</p>
-<a class="btn-hero" href="#livros">▶ Ver os livros</a>
-</div>
-</section>
-<div class="aviso-temp" id="aviso-temp"></div>
-<section class="secao" id="destaque">
-<h3>Em destaque</h3>
-<p>Os 13 livros da coleção, prontos para baixar e imprimir.</p>
-<div class="carrossel-wrap">
-<button class="seta esq" onclick="rolar(-1)" aria-label="Anterior">‹</button>
-<div class="carrossel" id="carrossel"></div>
-<button class="seta dir" onclick="rolar(1)" aria-label="Próximo">›</button>
-</div>
-</section>
-<section class="secao" id="livros">
-<h3>Todos os livros</h3>
-<p>Clique em Baixar PDF para salvar o livro e imprimir quando quiser.</p>
-<div class="grade" id="grade"></div>
-</section>
+<header class="topbar"><div class="brand"><span class="lupa">🔍</span> MISSÃO&nbsp;DETETIVE&nbsp;JÚNIOR</div><div class="busca"><input id="busca" type="search" placeholder="Pesquisar livros e missões..." oninput="filtrar()"></div><div class="quem"><span class="avatar">🕵️</span><span id="quem"></span><button class="sair" onclick="sair()">Sair</button></div></header>
+<section class="hero"><div class="hero-capa"></div><div class="hero-in"><span class="selo">🕵️ CLUBE DE INVESTIGAÇÃO</span><h2>MISSÃO DETETIVE JÚNIOR</h2><p>100 missões secretas, 6 bônus, 30 atividades para colorir e investigar e um guia para adultos: 13 livros imprimíveis para o seu filho pensar, observar e se divertir sem telas.</p><div class="meta">13 livros • 492 páginas • 100% sem telas • Crianças de 5 a 10 anos</div><button class="continuar" onclick="document.getElementById('destaque').scrollIntoView({behavior:'smooth'})">▶ Continuar a investigação</button></div></section>
+<div class="aviso-temp escondido" id="aviso-temp"></div>
+<section class="secao" id="destaque"><h3>Em destaque</h3><p class="sub">Os 13 livros da coleção, prontos para baixar e imprimir.</p><div class="setas"><button onclick="rolar(-1)" aria-label="Anterior">‹</button><button onclick="rolar(1)" aria-label="Próximo">›</button></div><div class="carrossel" id="carrossel"></div></section>
+<section class="secao" id="todos"><h3>Todos os livros</h3><p class="sub">Baixe o PDF de cada livro e imprima quando quiser.</p><div class="grade" id="grade"></div></section>
 <footer class="rodape">Pagamento único, acesso vitalício.</footer>
 </div>
 </div>
@@ -139,6 +122,7 @@
 <script>
 var STORAGE='https://uuclrszicauahyqmwilj.supabase.co/storage/v1/object/public/livros/';
 var LIVROS=[
+{n:13,titulo:'30 Atividades para Colorir e Investigar',paginas:31,capa:'capas-novas/13-capa-nova.jpg',pdf:'13_30_Atividades_Colorir_e_Investigar_PT-BR.pdf'},
 {n:1,titulo:'100 Missões',paginas:110,capa:'capas-novas/01-capa-nova.jpg',pdf:'01_100_Missoes_PT-BR.pdf'},
 {n:2,titulo:'50 Missões — Plano Básico',paginas:56,capa:'capas-novas/02-capa-nova.jpg',pdf:'02_50_Missoes_Plano_Basico_PT-BR.pdf'},
 {n:3,titulo:'Desafios Sem Telas',paginas:35,capa:'capas-novas/03-capa-nova.jpg',pdf:'03_Desafios_Sem_Telas_PT-BR.pdf'},
@@ -150,79 +134,53 @@ var LIVROS=[
 {n:9,titulo:'Aventura de Férias',paginas:67,capa:'capas-novas/09-capa-nova.jpg',pdf:'09_Aventura_de_Ferias_PT-BR.pdf'},
 {n:10,titulo:'Kit do Detetive',paginas:5,capa:'capas-novas/10-capa-nova.jpg',pdf:'10_Kit_do_Detetive_PT-BR.pdf'},
 {n:11,titulo:'Diplomas',paginas:3,capa:'capas-novas/11-capa-nova.jpg',pdf:'11_Diplomas_PT-BR.pdf'},
-{n:12,titulo:'Guia para Adultos e Progresso',paginas:7,capa:'capas-novas/12-capa-nova.jpg',pdf:'12_Guia_para_Adultos_e_Progresso_PT-BR.pdf'},
-{n:13,titulo:'30 Atividades para Colorir e Investigar',paginas:31,capa:'capas-novas/13-capa-nova.svg',pdf:'13_30_Atividades_Colorir_e_Investigar_PT-BR.pdf'}
+{n:12,titulo:'Guia para Adultos e Progresso',paginas:7,capa:'capas-novas/12-capa-nova.jpg',pdf:'12_Guia_para_Adultos_e_Progresso_PT-BR.pdf'}
 ];
 var SESSAO=null;
-function botaoLivro(l){
-if(SESSAO&&SESSAO.tipo_acesso==='temporario'&&l.n!==13)return '<span class="btn-bloqueado">🔒 Disponível após o pagamento</span>';
-return '<a class="btn-baixar" href="'+STORAGE+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a>';
-}
-function cartao(l){
-return '<article class="cartaz"><img src="'+l.capa+'" alt="Capa do livro '+l.titulo+'" loading="lazy"><div class="corpo"><h4>'+l.n+' — '+l.titulo+'</h4><p class="paginas">'+l.paginas+' páginas</p>'+botaoLivro(l)+'</div></article>';
-}
-function renderizar(){
-document.getElementById('carrossel').innerHTML=LIVROS.map(cartao).join('');
-document.getElementById('grade').innerHTML=LIVROS.map(cartao).join('');
-}
-function filtrar(){
-var q=document.getElementById('busca').value.toLowerCase();
-var lista=LIVROS.filter(function(l){return l.titulo.toLowerCase().indexOf(q)>=0;});
-document.getElementById('carrossel').innerHTML=lista.map(cartao).join('');
-document.getElementById('grade').innerHTML=lista.map(cartao).join('');
-}
-function rolar(d){
-document.getElementById('carrossel').scrollBy({left:d*240,behavior:'smooth'});
-}
-async function entrar(){
-var v=document.getElementById('telefone').value.trim();
-var msg=document.getElementById('msg-erro');
-msg.textContent='';
-if(!v){msg.textContent='Digite o telefone ou o e-mail da compra.';return;}
-var r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identificador:v})});
-var j=await r.json();
-if(!r.ok||!j.ok){msg.textContent=j.erro||'Não foi possível entrar.';return;}
-SESSAO=j.sessao||j;
-mostrarMembros();
-}
-async function sair(){
-await fetch('/api/logout',{method:'POST'});
-SESSAO=null;
-document.getElementById('tela-membros').classList.add('escondido');
-document.getElementById('tela-login').classList.remove('escondido');
-}
-async function verificarSessao(){
-var r=await fetch('/api/me');
-if(!r.ok)return;
-var j=await r.json();
-if(j.ok&&(j.sessao||j.telefone||j.email)){SESSAO=j.sessao||j;mostrarMembros();}
-}
+function botaoLivro(l){if(SESSAO&&SESSAO.tipo_acesso==='temporario'&&l.n!==13){return '<span class="btn-bloqueado">🔒 Disponível após o pagamento</span>'}return '<a class="btn-baixar" href="'+STORAGE+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a>'}
+function cartao(l){return '<article class="cartaz"><img src="'+l.capa+'" alt="Capa do livro '+l.n+'" loading="lazy"><div class="info"><div class="titulo">'+l.n+' — '+l.titulo+'</div><div class="paginas">'+l.paginas+' páginas</div>'+botaoLivro(l)+'</div></article>'}
+function renderizar(lista){lista=lista||LIVROS;document.getElementById('carrossel').innerHTML=lista.map(cartao).join('');document.getElementById('grade').innerHTML=lista.map(cartao).join('')}
+function filtrar(){var q=(document.getElementById('busca').value||'').toLowerCase();renderizar(LIVROS.filter(function(l){return l.titulo.toLowerCase().indexOf(q)>-1}))}
+function rolar(d){document.getElementById('carrossel').scrollBy({left:d*480,behavior:'smooth'})}
+function horasRestantes(expira){var ms=new Date(expira).getTime()-Date.now();if(ms<=0)return 0;return Math.max(1,Math.ceil(ms/3600000))}
 function mostrarMembros(){
 document.getElementById('tela-login').classList.add('escondido');
 document.getElementById('tela-membros').classList.remove('escondido');
-document.getElementById('quem').textContent='Logado como: '+((SESSAO&&(SESSAO.identificador||SESSAO.telefone||SESSAO.tel||SESSAO.email))||'');
-renderizar();
+document.getElementById('quem').textContent='Logado como: '+(SESSAO.identificador||SESSAO.telefone||SESSAO.tel||SESSAO.email);
 var aviso=document.getElementById('aviso-temp');
-if(SESSAO.tipo_acesso==='temporario'&&SESSAO.expira_em){
-var horas=Math.max(1,Math.ceil((new Date(SESSAO.expira_em).getTime()-Date.now())/3600000));
-aviso.textContent='⏳ Acesso temporário: o seu acesso expira em '+horas+' horas. Baixe o livro de 30 atividades agora e efetue o pagamento para liberar os outros 12 livros. O acesso pago é vitalício, sem expiração.';
-aviso.style.display='block';
-if(window.fbq)fbq('track','ViewContent',{content_name:'area_membros_temporario'});
-}else{
-aviso.style.display='none';
+if(SESSAO.tipo_acesso==='temporario'&&SESSAO.expira_em){aviso.textContent='⏳ Acesso temporário: o seu acesso expira em '+horasRestantes(SESSAO.expira_em)+' horas. Baixe o livro de 30 atividades agora e efetue o pagamento para liberar os outros 12 livros. O acesso pago é vitalício, sem expiração.';aviso.classList.remove('escondido')}else{aviso.classList.add('escondido')}
+renderizar();
+if(window.fbq){fbq('track','ViewContent')}
 }
-if(window.fbq)fbq('track','ViewContent',{content_name:'area_membros'});
+async function entrar(){
+var v=document.getElementById('telefone').value.trim();
+var erro=document.getElementById('erro');
+erro.textContent='';
+if(!v){erro.textContent='Digite o telefone ou e-mail da compra.';return}
+try{
+var r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identificador:v})});
+var j=await r.json();
+if(!r.ok||!j.ok){erro.textContent=j.erro||'Este telefone ou e-mail ainda não foi aprovado. Aguarde a liberação do responsável ou fale com o suporte.';return}
+SESSAO=j.sessao||j;
+mostrarMembros();
+}catch(e){erro.textContent='Não foi possível entrar agora. Tente novamente.'}
 }
+async function verificarSessao(){
+try{
+var r=await fetch('/api/me');
+var j=await r.json();
+if(r.ok&&j.ok&&(j.sessao||j.telefone||j.email)){SESSAO=j.sessao||j;mostrarMembros()}
+}catch(e){}
+}
+async function sair(){try{await fetch('/api/logout',{method:'POST'})}catch(e){}SESSAO=null;document.getElementById('tela-membros').classList.add('escondido');document.getElementById('tela-login').classList.remove('escondido')}
 verificarSessao();
 setInterval(verificarSessao,15*60*1000);
 </script>
-</body>
-</html>
-<!-- Meta Pixel — Missão Detetive Júnior (ID 1523664019827551). Código no fim do arquivo: é executado em toda abertura da página e dispara PageView. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1523664019827551');
 fbq('track','PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1523664019827551&ev=PageView&noscript=1"/></noscript>
-<!-- Fim Meta Pixel -->
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1523664019827551&ev=PageView&noscript=1"></noscript>
+</body>
+</html>
