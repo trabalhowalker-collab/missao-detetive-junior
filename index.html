@@ -53,7 +53,7 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 .btn-sair{background:#17171C;color:#fff;border:1px solid #2C2C35;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px}
 .btn-sair:hover{border-color:#D92B2B}
 .conteudo{padding:20px;max-width:1060px;margin:0 auto}
-.hero{position:relative;overflow:hidden;border-radius:20px;padding:38px 34px 30px;background:linear-gradient(90deg,#0D1D38 0%,rgba(13,29,56,.94) 45%,rgba(13,29,56,.45) 72%,rgba(13,29,56,.08) 100%),url('capas/01-capa-001.jpg') right center/cover no-repeat,linear-gradient(115deg,#0D1D38,#12294D)}
+.hero{position:relative;overflow:hidden;border-radius:20px;padding:38px 34px 30px;background:linear-gradient(90deg,#0D1D38 0%,rgba(13,29,56,.94) 45%,rgba(13,29,56,.45) 72%,rgba(13,29,56,.08) 100%),url('capas-novas/01-capa-nova.jpg') right center/cover no-repeat,linear-gradient(115deg,#0D1D38,#12294D)}
 .hero:before{content:"★★★★★";position:absolute;top:16px;right:24px;color:#F5B921;letter-spacing:6px;font-size:14px}
 .hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.4px);background-size:26px 26px;opacity:.35;pointer-events:none}
 .hero>*{position:relative;z-index:1}
@@ -63,11 +63,6 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 .hero-meta{color:#F5B921;font-weight:700;font-size:14px}
 .btn-hero{margin-top:18px;background:#F5B921;color:#201D38;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:800;cursor:pointer}
 .btn-hero:hover{filter:brightness(1.08)}
-.hero-progresso{margin-top:16px;max-width:420px}
-.hero-progresso .barra{height:8px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden}
-.hero-progresso .preench{height:100%;background:linear-gradient(90deg,#F5B921,#D92B2B);border-radius:999px}
-.hero-progresso span{font-size:13px;color:rgba(255,255,255,.85)}
-.hero-progresso b{color:#F5B921}
 .secao{margin-top:30px}
 .secao-cab{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px}
 .secao-cab h3{margin:0;font-size:22px}
@@ -75,42 +70,22 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 .setas{display:flex;gap:8px}
 .setas button{width:36px;height:36px;border-radius:50%;border:1px solid #2C2C35;background:#17171C;color:#fff;font-size:18px;cursor:pointer}
 .setas button:hover{border-color:#F5B921}
-.card-continue{display:flex;gap:18px;align-items:center;background:#141419;border:1px solid #232329;border-radius:16px;padding:18px}
-.cc-capa{flex:0 0 110px;width:110px;height:130px;object-fit:cover;border-radius:12px}
-.card-continue h4{margin:0 0 6px;font-size:19px}
-.card-continue p{margin:0 0 10px;color:#C9C9D1;font-size:14px}
-.btn-continuar{background:#D92B2B;color:#fff;border:0;border-radius:999px;padding:11px 22px;font-weight:800;cursor:pointer;font-size:15px}
-.btn-continuar:hover{filter:brightness(1.12)}
-.barra{height:8px;background:#26262E;border-radius:999px;overflow:hidden;margin-top:10px}
-.preench{height:100%;background:linear-gradient(90deg,#F5B921,#D92B2B);border-radius:999px}
 .carrossel{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory}
 .cartaz{flex:0 0 208px;scroll-snap-align:start;background:#141419;border:1px solid #232329;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.cartaz-capa{height:190px;position:relative;background:#1B1B21}
+.cartaz-capa{aspect-ratio:210/297;position:relative;background:#1B1B21}
 .cartaz-capa img{width:100%;height:100%;object-fit:cover;display:block}
-.cartaz-capa .num{position:absolute;top:10px;left:12px;font-size:13px;font-weight:900;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:999px}
 .cartaz-corpo{padding:14px;display:flex;flex-direction:column;flex:1}
-.cartaz-corpo h4{margin:0 0 6px;font-size:16px;line-height:1.25}
-.cartaz-corpo p{margin:0;color:#8E8E9A;font-size:13px}
-.cartaz-corpo .mini-barra{height:6px;background:#26262E;border-radius:999px;overflow:hidden;margin-top:auto}
-.cartaz-corpo .mini-preench{height:100%;background:#F5B921;border-radius:999px}
-.btn-cartaz{margin-top:12px;background:#D92B2B;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800;cursor:pointer;font-size:14px}
-.btn-cartaz:hover{filter:brightness(1.12)}
-.btn-cartaz.feito{background:#2E7D32}
+.cartaz-corpo h4{margin:0 0 12px;font-size:16px;line-height:1.25}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .livro{background:#141419;border:1px solid #232329;border-radius:16px;padding:18px}
-.livro-topo{display:flex;gap:14px;align-items:center}
-.livro-capa{flex:0 0 64px;width:64px;height:64px;object-fit:cover;border-radius:12px}
-.livro h4{margin:0;font-size:16px;line-height:1.3}
-.livro .desc{color:#8E8E9A;font-size:13px;margin:10px 0 0;line-height:1.45}
-.livro .meta{display:flex;justify-content:space-between;font-size:13px;color:#C9C9D1;margin-top:12px}
-.livro .meta b{color:#F5B921}
-.livro input[type=range]{width:100%;accent-color:#D92B2B;margin:12px 0 2px}
-.livro .rot{font-size:13px;color:#8E8E9A}
+.livro-capa{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:12px;display:block}
+.livro h4{margin:14px 0 0;font-size:16px;line-height:1.3}
+.livro .desc{color:#8E8E9A;font-size:13px;margin:8px 0 0;line-height:1.45}
 .btn-baixar{display:block;text-align:center;text-decoration:none;width:100%;margin-top:12px;background:#D92B2B;color:#fff;border:0;border-radius:999px;padding:11px;font-weight:700;cursor:pointer;font-size:14px}
 .btn-baixar:hover{filter:brightness(1.12)}
 .aviso{background:#141419;border:1px solid #3A2E10;border-radius:14px;padding:16px 18px;color:#F5D67A;font-size:14px;line-height:1.5;margin-top:28px}
 .rodape-membros{text-align:center;color:#8E8E9A;font-size:13px;margin:26px 0 8px}
-@media(max-width:760px){.rail{display:none}.brand{font-size:0;min-width:0}.busca{max-width:none}.quem{display:none}.hero{padding:28px 20px}.hero h2{font-size:34px}.conteudo{padding:14px}.card-continue{flex-direction:column;align-items:flex-start}.cc-capa{width:100%;flex-basis:150px;height:150px}.cartaz{flex-basis:150px}.cartaz-capa{height:190px}h1{font-size:34px}}
+@media(max-width:760px){.rail{display:none}.brand{font-size:0;min-width:0}.busca{max-width:none}.quem{display:none}.hero{padding:28px 20px}.hero h2{font-size:34px}.conteudo{padding:14px}.cartaz{flex-basis:150px}h1{font-size:34px}}
 </style>
 </head>
 <body>
@@ -141,7 +116,6 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 <span class="rail-logo">🔍</span>
 <a class="rail-item ativo" href="#"><span class="ic">🏠</span><span>Início</span></a>
 <a class="rail-item" href="#livros"><span class="ic">📚</span><span>Livros</span></a>
-<a class="rail-item" href="#progresso"><span class="ic">📊</span><span>Progresso</span></a>
 <button class="rail-item" onclick="sair()"><span class="ic">🚪</span><span>Sair</span></button>
 </nav>
 <div class="app-main">
@@ -156,24 +130,14 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 <h2>MISSÃO<br>DETETIVE JÚNIOR</h2>
 <p>100 missões secretas para o seu filho pensar, observar e se divertir sem telas.</p>
 <p class="hero-meta">12 livros • 461 páginas • 100% sem telas • Crianças de 5 a 10 anos</p>
-<button class="btn-hero" onclick="document.getElementById('continue').scrollIntoView({behavior:'smooth'})">▶ Continuar a investigação</button>
-<div class="hero-progresso"><span><b id="pct-geral-hero">0%</b> concluído</span><div class="barra"><div class="preench" id="barra-geral-hero" style="width:0%"></div></div></div>
-</section>
-<section class="secao" id="continue">
-<div class="secao-cab"><div><h3>Continue de onde parou</h3><p>Seu livro em andamento, pronto para a próxima pista.</p></div></div>
-<div class="card-continue" id="card-continue"></div>
-</section>
-<section class="secao" id="progresso">
-<div class="secao-cab"><div><h3>Seu progresso geral</h3><p id="pag-geral">0% concluído — 0 de 461 páginas (12 livros)</p></div></div>
-<div class="barra" style="height:12px"><div class="preench" id="barra-geral" style="width:0%"></div></div>
-<p style="color:#C9C9D1;font-size:14px;margin-top:8px"><b id="pct-geral" style="color:#F5B921">0%</b> concluído — <span id="pag-geral-2"></span></p>
+<button class="btn-hero" onclick="document.getElementById('destaque').scrollIntoView({behavior:'smooth'})">▶ Ver os livros</button>
 </section>
 <section class="secao" id="destaque">
 <div class="secao-cab"><div><h3>Em destaque</h3><p>Os livros da coleção para começar agora.</p></div><div class="setas"><button onclick="rolarCarrossel(-1)" aria-label="Anterior">‹</button><button onclick="rolarCarrossel(1)" aria-label="Próximo">›</button></div></div>
 <div class="carrossel" id="carrossel"></div>
 </section>
 <section class="secao" id="livros">
-<div class="secao-cab"><div><h3>Todos os livros</h3><p>Marque as páginas já feitas em cada livro para acompanhar o progresso.</p></div></div>
+<div class="secao-cab"><div><h3>Todos os livros</h3><p>Clique em “Baixar PDF” no livro desejado para baixar e imprimir em casa.</p></div></div>
 <div class="grade" id="lista-livros"></div>
 </section>
 <div class="aviso">Os 12 livros já estão disponíveis para download. Abra o livro desejado e clique em “Baixar PDF” — você pode imprimir as páginas em casa.</div>
@@ -185,44 +149,27 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 <script>
 const STORAGE='https://uuclrszicauahyqmwilj.supabase.co/storage/v1/object/public/livros/';
 const LIVROS=[
-{n:1,t:'01 — 100 Missões',p:110,d:'110 páginas de casos para investigar.',capa:'capas/01-capa-001.jpg',pdf:STORAGE+'01_100_Missoes_PT-BR.pdf'},
-{n:2,t:'02 — 50 Missões — Plano Básico',p:56,d:'Mais 50 missões para continuar a aventura.',capa:'capas/02-capa-01.jpg',pdf:STORAGE+'02_50_Missoes_Plano_Basico_PT-BR.pdf'},
-{n:3,t:'03 — Desafios Sem Telas',p:35,d:'Desafios rápidos sem nenhuma tela.',capa:'capas/03-capa-01.jpg',pdf:STORAGE+'03_Desafios_Sem_Telas_PT-BR.pdf'},
-{n:4,t:'04 — Detetive Matemático',p:29,d:'Matemática virando investigação.',capa:'capas/04-capa-01.jpg',pdf:STORAGE+'04_Detetive_Matematico_PT-BR.pdf'},
-{n:5,t:'05 — Memória de Elefante',p:24,d:'Jogos para treinar a memória.',capa:'capas/05-capa-01.jpg',pdf:STORAGE+'05_Memoria_de_Elefante_PT-BR.pdf'},
-{n:6,t:'06 — Mistérios em Família',p:13,d:'Casos para resolver em família.',capa:'capas/06-capa-01.jpg',pdf:STORAGE+'06_Misterios_em_Familia_PT-BR.pdf'},
-{n:7,t:'07 — Expedição Jurássica',p:56,d:'Dinossauros, fósseis e mistérios.',capa:'capas/07-capa-01.jpg',pdf:STORAGE+'07_Expedicao_Jurassica_PT-BR.pdf'},
-{n:8,t:'08 — Mistérios do Espaço',p:56,d:'Planetas, foguetes e sinais do espaço.',capa:'capas/08-capa-01.jpg',pdf:STORAGE+'08_Misterios_do_Espaco_PT-BR.pdf'},
-{n:9,t:'09 — Aventura de Férias',p:67,d:'Missões para as férias inteiras.',capa:'capas/09-capa-01.jpg',pdf:STORAGE+'09_Aventura_de_Ferias_PT-BR.pdf'},
-{n:10,t:'10 — Kit do Detetive',p:5,d:'Crachá, lupa e ferramentas do detetive.',capa:'capas/10-capa-1.jpg',pdf:STORAGE+'10_Kit_do_Detetive_PT-BR.pdf'},
-{n:11,t:'11 — Diplomas',p:3,d:'Diplomas para celebrar cada conquista.',capa:'capas/11-capa-1.jpg',pdf:STORAGE+'11_Diplomas_PT-BR.pdf'},
-{n:12,t:'12 — Guia para Adultos e Progresso',p:7,d:'Como acompanhar e celebrar o progresso.',capa:'capas/12-capa-1.jpg',pdf:STORAGE+'12_Guia_para_Adultos_e_Progresso_PT-BR.pdf'}
+{n:1,t:'01 — 100 Missões',p:110,d:'110 páginas de casos para investigar.',capa:'capas-novas/01-capa-nova.jpg',pdf:STORAGE+'01_100_Missoes_PT-BR.pdf'},
+{n:2,t:'02 — 50 Missões — Plano Básico',p:56,d:'Mais 50 missões para continuar a aventura.',capa:'capas-novas/02-capa-nova.jpg',pdf:STORAGE+'02_50_Missoes_Plano_Basico_PT-BR.pdf'},
+{n:3,t:'03 — Desafios Sem Telas',p:35,d:'Desafios rápidos sem nenhuma tela.',capa:'capas-novas/03-capa-nova.jpg',pdf:STORAGE+'03_Desafios_Sem_Telas_PT-BR.pdf'},
+{n:4,t:'04 — Detetive Matemático',p:29,d:'Matemática virando investigação.',capa:'capas-novas/04-capa-nova.jpg',pdf:STORAGE+'04_Detetive_Matematico_PT-BR.pdf'},
+{n:5,t:'05 — Memória de Elefante',p:24,d:'Jogos para treinar a memória.',capa:'capas-novas/05-capa-nova.jpg',pdf:STORAGE+'05_Memoria_de_Elefante_PT-BR.pdf'},
+{n:6,t:'06 — Mistérios em Família',p:13,d:'Casos para resolver em família.',capa:'capas-novas/06-capa-nova.jpg',pdf:STORAGE+'06_Misterios_em_Familia_PT-BR.pdf'},
+{n:7,t:'07 — Expedição Jurássica',p:56,d:'Dinossauros, fósseis e mistérios.',capa:'capas-novas/07-capa-nova.jpg',pdf:STORAGE+'07_Expedicao_Jurassica_PT-BR.pdf'},
+{n:8,t:'08 — Mistérios do Espaço',p:56,d:'Planetas, foguetes e sinais do espaço.',capa:'capas-novas/08-capa-nova.jpg',pdf:STORAGE+'08_Misterios_do_Espaco_PT-BR.pdf'},
+{n:9,t:'09 — Aventura de Férias',p:67,d:'Missões para as férias inteiras.',capa:'capas-novas/09-capa-nova.jpg',pdf:STORAGE+'09_Aventura_de_Ferias_PT-BR.pdf'},
+{n:10,t:'10 — Kit do Detetive',p:5,d:'Crachá, lupa e ferramentas do detetive.',capa:'capas-novas/10-capa-nova.jpg',pdf:STORAGE+'10_Kit_do_Detetive_PT-BR.pdf'},
+{n:11,t:'11 — Diplomas',p:3,d:'Diplomas para celebrar cada conquista.',capa:'capas-novas/11-capa-nova.jpg',pdf:STORAGE+'11_Diplomas_PT-BR.pdf'},
+{n:12,t:'12 — Guia para Adultos e Progresso',p:7,d:'Como acompanhar e celebrar o progresso.',capa:'capas-novas/12-capa-nova.jpg',pdf:STORAGE+'12_Guia_para_Adultos_e_Progresso_PT-BR.pdf'}
 ];
-const TOTAL=461;
-function prog(){try{return JSON.parse(localStorage.getItem('mdj_progresso')||'{}')}catch(e){return{}}}
-function salvarProg(p){localStorage.setItem('mdj_progresso',JSON.stringify(p))}
-function marcar(n,v){const p=prog();p[n]=Math.max(0,Math.min(LIVROS[n-1].p,parseInt(v)||0));salvarProg(p);render()}
-function pctLivro(l){const p=prog()[l.n]||0;return Math.round(p/l.p*100)}
 function rolarCarrossel(d){document.getElementById('carrossel').scrollBy({left:d*240,behavior:'smooth'})}
 function render(){
 const busca=(document.getElementById('busca').value||'').toLowerCase();
-const p=prog();let feitas=0;Object.keys(p).forEach(k=>{feitas+=p[k]||0});
-const pctGeral=Math.round(feitas/TOTAL*100);
-const barraGeral=document.getElementById('barra-geral');if(barraGeral)barraGeral.style.width=pctGeral+'%';
-const pctGeralEl=document.getElementById('pct-geral');if(pctGeralEl)pctGeralEl.textContent=pctGeral+'%';
-const pagGeral=document.getElementById('pag-geral');if(pagGeral)pagGeral.textContent=pctGeral+'% concluído — '+feitas+' de '+TOTAL+' páginas (12 livros)';
-const pagGeral2=document.getElementById('pag-geral-2');if(pagGeral2)pagGeral2.textContent=feitas+' de '+TOTAL+' páginas';
-const barraHero=document.getElementById('barra-geral-hero');if(barraHero)barraHero.style.width=pctGeral+'%';
-const pctHero=document.getElementById('pct-geral-hero');if(pctHero)pctHero.textContent=pctGeral+'%';
 const lista=LIVROS.filter(l=>!busca||l.t.toLowerCase().includes(busca)||('0'+l.n).includes(busca));
-const emAndamento=LIVROS.find(l=>(p[l.n]||0)>0&&(p[l.n]||0)<l.p)||LIVROS[0];
-const f=prog()[emAndamento.n]||0;
-const card=document.getElementById('card-continue');
-if(card){card.innerHTML='<img class="cc-capa" src="'+emAndamento.capa+'" alt="Capa de '+emAndamento.t+'"><div style="flex:1;min-width:0"><h4>'+emAndamento.t+'</h4><p>'+f+' de '+emAndamento.p+' páginas • '+Math.round(f/emAndamento.p*100)+'% concluído</p><button class="btn-continuar" onclick="marcar('+emAndamento.n+','+(f+1)+')">▶ Continuar</button><div class="barra"><div class="preench" style="width:'+Math.round(f/emAndamento.p*100)+'%'+'"></div></div></div>'}
 const car=document.getElementById('carrossel');
-if(car){car.innerHTML=lista.map(l=>{const feito=p[l.n]||0;const pc=Math.round(feito/l.p*100);return '<article class="cartaz"><div class="cartaz-capa"><img src="'+l.capa+'" alt="Capa de '+l.t+'"><span class="num">'+('0'+l.n).slice(-2)+'</span></div><div class="cartaz-corpo"><h4>'+l.t+'</h4><p>'+l.p+' páginas • '+feito+' feitas • '+pc+'%</p><div class="mini-barra"><div class="mini-preench" style="width:'+pc+'%"></div></div><button class="btn-cartaz'+(pc===100?' feito':'')+'" onclick="marcar('+l.n+','+(feito>=l.p?0:feito+1)+')">'+(pc===100?'✓ Concluído':(feito>0?'▶ Continuar':'▶ Começar'))+'</button></div></article>'}).join('')}
+if(car){car.innerHTML=lista.map(l=>{return '<article class="cartaz"><div class="cartaz-capa"><img src="'+l.capa+'" alt="Capa de '+l.t+'"></div><div class="cartaz-corpo"><h4>'+l.t+'</h4><a class="btn-baixar" href="'+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a></div></article>'}).join('')}
 const gl=document.getElementById('lista-livros');
-if(gl){gl.innerHTML=lista.map(l=>{const feito=p[l.n]||0;const pc=Math.round(feito/l.p*100);return '<article class="livro"><div class="livro-topo"><img class="livro-capa" src="'+l.capa+'" alt="Capa de '+l.t+'"><h4>'+l.t+'</h4></div><p class="desc">'+l.d+'</p><div class="meta"><span>'+l.p+' páginas</span><b>'+pc+'%</b></div><div class="barra"><div class="preench" style="width:'+pc+'%"></div></div><input type="range" min="0" max="'+l.p+'" value="'+feito+'" onchange="marcar('+l.n+',this.value)" aria-label="Páginas feitas em '+l.t+'"><p class="rot">'+feito+' de '+l.p+' páginas feitas</p><a class="btn-baixar" href="'+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a></article>'}).join('')}
+if(gl){gl.innerHTML=lista.map(l=>{return '<article class="livro"><img class="livro-capa" src="'+l.capa+'" alt="Capa de '+l.t+'"><h4>'+l.t+'</h4><p class="desc">'+l.d+'</p><a class="btn-baixar" href="'+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a></article>'}).join('')}
 }
 async function entrar(){
 const campo=document.getElementById('telefone');const msg=document.getElementById('msg-login');
