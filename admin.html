@@ -5,8 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel Admin — Missão Detetive Júnior</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0D1D38;color:#fff;min-height:100vh}main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}h1{color:#F5B921;margin:0 0 4px}h1 span{color:#fff}.sub{color:#e8ecf3;margin:0 0 20px}.card{background:#12294D;border:2px solid #F5B921;border-radius:14px;padding:18px;margin:14px 0}.card h2{margin:0 0 10px;color:#fff}label{display:block;font-weight:700;margin:8px 0 4px;color:#F5B921}input,select,textarea{width:100%;padding:11px;font-size:15px;border:2px solid #F5B921;border-radius:10px;background:#0D1D38;color:#fff}textarea{min-height:110px;resize:vertical}button{background:#F5B921;color:#0D1D38;border:0;border-radius:10px;padding:11px 10px;font-size:15px;font-weight:800;cursor:pointer}button.vermelho{background:#D92B2B;color:#fff}button.cinza{background:#33415e;color:#fff}button.pequeno{padding:6px 10px;font-size:13px;margin:2px}.totais{display:flex;gap:12px;flex-wrap:wrap}.total{flex:1;min-width:140px;background:#fff;color:#0D1D38;border-radius:12px;padding:14px;text-align:center}.total b{font-size:26px;display:block}.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.filtros>div{flex:1;min-width:150px}table{width:100%;border-collapse:collapse;background:#fff;color:#2b2118;border-radius:12px;overflow:hidden}th,td{padding:9px 8px;text-align:left;font-size:14px;border-bottom:1px solid #e5e9f0;vertical-align:top}th{background:#0D1D38;color:#F5B921}.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}.tag.pago{background:#d9f2e3;color:#14532d}.tag.reembolsado{background:#fde8d7;color:#7c2d12}.tag.bloqueado{background:#fbd5d5;color:#7f1d1d}.tag.temp{background:#fef3c7;color:#92400e}.erro{color:#ff7b7b;font-weight:700}.ok{color:#7be2a8;font-weight:700}.escondido{display:none}.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.aviso-temp{color:#F5D67A;font-size:14px;line-height:1.5;margin:8px 0 0}.acoes{display:flex;flex-wrap:wrap;gap:4px;min-width:230px}
-@media(max-width:760px){html,body{overflow-x:clip}main{padding:16px 12px 60px}.card{padding:14px}.filtros{flex-direction:column;align-items:stretch}.filtros>div{min-width:0}.totais{flex-direction:column}.total{min-width:0}th,td{padding:8px 6px;font-size:13px}button.pequeno{padding:10px 12px;font-size:14px;margin:3px 2px}.topo h1{font-size:22px}button{padding:13px 12px}}
+*{box-sizing:border-box}html,body{overflow-x:clip}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0D1D38;color:#fff;min-height:100vh}main{max-width:1180px;margin:0 auto;padding:24px 16px 60px}h1{color:#F5B921;margin:0 0 4px}h1 span{color:#fff}.sub{color:#e8ecf3;margin:0 0 20px}.card{background:#12294D;border:2px solid #F5B921;border-radius:14px;padding:18px;margin:14px 0}.card h2{margin:0 0 10px;color:#fff}label{display:block;font-weight:700;margin:8px 0 4px;color:#F5B921}input,select,textarea{width:100%;padding:12px;font-size:16px;border:2px solid #F5B921;border-radius:10px;background:#0D1D38;color:#fff}textarea{min-height:110px;resize:vertical}button{background:#F5B921;color:#0D1D38;border:0;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:800;cursor:pointer}button.vermelho{background:#D92B2B;color:#fff}button.cinza{background:#33415e;color:#fff}button.pequeno{padding:8px 10px;font-size:13px}.totais{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.total{background:#fff;color:#0D1D38;border-radius:12px;padding:14px;text-align:center}.total b{font-size:26px;display:block}.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.filtros>div{flex:1;min-width:160px}.tabela-wrap{overflow-x:auto;border-radius:12px}table{width:100%;border-collapse:collapse;background:#fff;color:#2b2118}th,td{padding:9px 6px;text-align:left;font-size:14px;border-bottom:1px solid #e5e9f0;vertical-align:top;overflow-wrap:anywhere}th{background:#0D1D38;color:#F5B921;white-space:nowrap}.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800;white-space:nowrap}.tag.pago{background:#d9f2e3;color:#14532d}.tag.reembolsado{background:#fde8d7;color:#7c2d12}.tag.bloqueado{background:#fbd5d5;color:#7f1d1d}.tag.temp{background:#fef3c7;color:#92400e}.erro{color:#ff7b7b;font-weight:700}.ok{color:#7be2a8;font-weight:700}.escondido{display:none}.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.aviso-temp{color:#F5D67A;font-size:14px;line-height:1.5;margin:8px 0 0}.acoes{display:grid;grid-template-columns:1fr 1fr;gap:4px;min-width:200px}.largo{width:100%;padding:14px;font-size:16px}#cards{display:none}
+@media(max-width:760px){
+main{padding:16px 12px 60px}.card{padding:14px}.filtros{flex-direction:column;align-items:stretch}.filtros>div{min-width:0}.filtros button{width:100%;padding:14px}.total{padding:10px}.total b{font-size:22px}.topo h1{font-size:22px}
+.tabela-wrap{display:none}
+#cards{display:flex;flex-direction:column;gap:12px}
+.lead-card{background:#fff;color:#2b2118;border-radius:12px;padding:14px}
+.lead-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.lead-contato b{display:block;font-size:17px;overflow-wrap:anywhere}
+.lead-contato span{display:block;font-size:13px;color:#5b6472;overflow-wrap:anywhere;margin-top:2px}
+.lead-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.lead-meta>div{background:#f1f5fb;border-radius:8px;padding:8px;overflow-wrap:anywhere}
+.lead-meta>div span{display:block;font-size:11px;font-weight:700;color:#5b6472;text-transform:uppercase;letter-spacing:.5px}
+.lead-meta b{font-size:14px}
+.lead-acoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lead-acoes button{padding:12px 8px;font-size:14px;min-height:46px}
+.lead-acoes button.vermelho{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -30,24 +45,25 @@
 <h2>Buscar leads</h2>
 <div class="filtros">
 <div><label for="busca">Busca (telefone ou e-mail)</label><input id="busca" placeholder="Ex.: (11) 99999-9999 ou e-mail"></div>
-<div><label for="f-status">Status</label><select id="f-status"><option value="">Todos</option><option value="pago">Pago</option><option value="reembolsado">Reembolsado</option><option value="bloqueado">Bloqueado</option></select></div>
-<div><label for="f-plano">Plano</label><select id="f-plano"><option value="">Todos</option><option value="basico">Básico</option></select></div>
+<div><label for="f-status">Status</label><select id="f-status"><option value="">Todos os status</option><option value="pago">Pago</option><option value="reembolsado">Reembolsado</option><option value="bloqueado">Bloqueado</option></select></div>
+<div><label for="f-plano">Plano</label><select id="f-plano"><option value="">Todos os planos</option><option value="basico">Básico</option><option value="completo">Completo</option></select></div>
 <div><button onclick="carregar()">Buscar</button></div>
 </div>
 <p id="msg-lista"></p>
-<div style="overflow-x:auto"><table><thead><tr><th>Telefone</th><th>E-mail</th><th>Plano</th><th>Status</th><th>Acesso</th><th>Upsells</th><th>Criado em</th><th>Ações</th></tr></thead><tbody id="linhas"></tbody></table></div>
+<div class="tabela-wrap"><table><thead><tr><th>Telefone</th><th>E-mail</th><th>Plano</th><th>Status</th><th>Acesso</th><th>Upsells</th><th>Criado em</th><th>Ações</th></tr></thead><tbody id="linhas"></tbody></table></div>
+<div id="cards"></div>
 </div>
 <div class="card">
 <h2>Marcar vários como pagos</h2>
 <p>Cole telefones ou e-mails, um por linha, escolha o plano e o tipo de acesso e salve tudo de uma vez.</p>
 <label for="lote-itens">Telefones ou e-mails (um por linha)</label>
-<textarea id="lote-itens" placeholder="(11) 99999-9999 comprador@exemplo.com"></textarea>
+<textarea id="lote-itens" placeholder="(11) 99999-9999&#10;comprador@exemplo.com"></textarea>
 <label for="lote-plano">Plano</label>
-<select id="lote-plano"><option value="basico">Básico</option></select>
+<select id="lote-plano"><option value="basico">Básico</option><option value="completo">Completo</option></select>
 <label for="lote-tipo">Tipo de acesso</label>
 <select id="lote-tipo"><option value="permanente">Permanente (pago, sem expiração)</option><option value="temporario-12">Temporário — 12 horas</option><option value="temporario-24">Temporário — 24 horas</option></select>
 <p class="aviso-temp">⚠️ No acesso temporário, o cliente vê as 13 capas e os títulos, mas só consegue baixar o livro 13 (30 Atividades para Colorir e Investigar). Os outros 12 livros ficam com o download bloqueado ("Disponível após o pagamento") até o pagamento. Quando pagar, o acesso vira permanente e os 12 downloads liberam.</p>
-<button style="margin-top:12px" onclick="salvarLote()">Salvar todos</button>
+<button class="largo" style="margin-top:12px" onclick="salvarLote()">Salvar todos</button>
 <p id="msg-lote"></p>
 </div>
 </section>
@@ -75,6 +91,30 @@ return '<span class="tag temp">Temporário</span><br><small>expira em '+horas+'h
 }
 return '<span class="tag pago">Permanente</span>';
 }
+function botoesHtml(id){
+return '<button class="pequeno" onclick="acao(\''+id+'\',\'pago\')">Pago</button>'
++'<button class="pequeno" onclick="temporario(\''+id+'\',12)">Temp 12h</button>'
++'<button class="pequeno" onclick="temporario(\''+id+'\',24)">Temp 24h</button>'
++'<button class="pequeno" onclick="acao(\''+id+'\',\'reembolsar\')">Reembolsar</button>'
++'<button class="pequeno" onclick="acao(\''+id+'\',\'bloquear\')">Bloquear</button>'
++'<button class="pequeno" onclick="editar(\''+id+'\')">Editar</button>'
++'<button class="pequeno vermelho" onclick="excluir(\''+id+'\')">Excluir</button>';
+}
+function linhaHtml(l){
+return '<tr><td>'+esc(l.telefone||'-')+'</td><td>'+esc(l.email||'-')+'</td><td>'+esc(l.plano||'-')+'</td><td><span class="tag '+l.status+'">'+esc(l.status)+'</span></td><td>'+acessoHtml(l)+'</td><td>'+esc((l.upsells||[]).join(', ')||'-')+'</td><td>'+esc(l.criado_em?new Date(l.criado_em).toLocaleString('pt-BR'):'-')+'</td><td><div class="acoes">'+botoesHtml(l.id)+'</div></td></tr>';
+}
+function cardHtml(l){
+return '<article class="lead-card">'
++'<div class="lead-topo"><div class="lead-contato"><b>'+esc(l.telefone||'-')+'</b><span>'+esc(l.email||'-')+'</span></div><span class="tag '+l.status+'">'+esc(l.status)+'</span></div>'
++'<div class="lead-meta">'
++'<div><span>Plano</span><b>'+esc(l.plano||'-')+'</b></div>'
++'<div><span>Acesso</span>'+acessoHtml(l)+'</div>'
++'<div><span>Upsells</span><b>'+esc((l.upsells||[]).join(', ')||'-')+'</b></div>'
++'<div><span>Criado em</span><b>'+esc(l.criado_em?new Date(l.criado_em).toLocaleString('pt-BR'):'-')+'</b></div>'
++'</div>'
++'<div class="lead-acoes">'+botoesHtml(l.id)+'</div>'
++'</article>';
+}
 async function carregar(){
 var q=new URLSearchParams({busca:document.getElementById('busca').value,status:document.getElementById('f-status').value,plano:document.getElementById('f-plano').value});
 var r=await api('/api/admin/leads?'+q.toString());
@@ -85,9 +125,8 @@ document.getElementById('t-leads').textContent=j.totais.leads;
 document.getElementById('t-pagos').textContent=j.totais.pagos;
 document.getElementById('t-reembolsos').textContent=j.totais.reembolsos;
 msg.textContent=j.leads.length+' lead(s) encontrado(s).';msg.className='ok';
-document.getElementById('linhas').innerHTML=j.leads.map(function(l){
-return '<tr><td>'+esc(l.telefone||'-')+'</td><td>'+esc(l.email||'-')+'</td><td>'+esc(l.plano||'-')+'</td><td><span class="tag '+esc(l.status)+'">'+esc(l.status)+'</span></td><td>'+acessoHtml(l)+'</td><td>'+esc((l.upsells||[]).join(', ')||'-')+'</td><td>'+esc((l.criado_em||'').slice(0,10))+'</td><td><div class="acoes"><button class="pequeno" onclick="acao(\''+l.id+'\',\'pago\')">Pago</button><button class="pequeno" onclick="temporario(\''+l.id+'\',12)">Temp 12h</button><button class="pequeno" onclick="temporario(\''+l.id+'\',24)">Temp 24h</button><button class="pequeno" onclick="acao(\''+l.id+'\',\'reembolsar\')">Reembolsar</button><button class="pequeno vermelho" onclick="acao(\''+l.id+'\',\'bloquear\')">Bloquear</button><button class="pequeno cinza" onclick="editar(\''+l.id+'\')">Editar</button><button class="pequeno vermelho" onclick="excluir(\''+l.id+'\')">Excluir</button></div></td></tr>';
-}).join('');
+document.getElementById('linhas').innerHTML=j.leads.map(linhaHtml).join('');
+document.getElementById('cards').innerHTML=j.leads.map(cardHtml).join('');
 }
 async function acao(id,a){
 var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:a,id:id})});
@@ -107,7 +146,7 @@ var plano=prompt('Novo plano (ex.: basico):');
 if(plano===null)return;
 var ups=prompt('Upsells separados por vírgula (ou vazio):');
 if(ups===null)return;
-var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'editar',id:id,plano:plano,upsells:ups.split(',').map(function(s){return s.trim();}).filter(Boolean)})});
+var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'editar',id:id,plano:plano,upsells:ups?ups.split(',').map(function(s){return s.trim();}).filter(Boolean):[]})});
 var j=await r.json();
 if(!r.ok||!j.ok){alert(j.erro||'Erro ao editar.');return;}
 carregar();
@@ -115,7 +154,10 @@ carregar();
 async function salvarLote(){
 var msg=document.getElementById('msg-lote');
 var tipo=document.getElementById('lote-tipo').value;
-var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'pago-lote',itens:document.getElementById('lote-itens').value,plano:document.getElementById('lote-plano').value,tipo_acesso:tipo==='permanente'?'permanente':'temporario',horas:tipo==='temporario-24'?24:12})});
+var p=tipo.split('-');
+var tipoAcesso=p[0];
+var horas=p[1]?parseInt(p[1],10):12;
+var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'pago-lote',itens:document.getElementById('lote-itens').value,plano:document.getElementById('lote-plano').value,tipo_acesso:tipoAcesso,horas:horas})});
 var j=await r.json();
 if(!r.ok||!j.ok){msg.textContent=j.erro||'Erro ao salvar.';msg.className='erro';return;}
 msg.textContent='Pronto: '+j.criados+' criado(s), '+j.atualizados+' atualizado(s), '+j.erros+' erro(s), de '+j.total+' linha(s).';
@@ -127,15 +169,11 @@ carregar();
 </script>
 </body>
 </html>
-<!-- Meta Pixel — Missão Detetive Júnior (ID 1523664019827551). Código no fim do arquivo: é executado em toda abertura da página e dispara PageView. -->
+<!-- Meta Pixel — Missão Detetive Júnior (ID 1523664019827551). Código no fim do arquivo: é executado em toda abertura de página. -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','1523664019827551');
 fbq('track','PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1523664019827551&ev=PageView&noscript=1"/></noscript>
-<script>
-// Planos: basico e completo liberam os mesmos 12 livros. Inclui "Completo" em toda seleção de plano do painel (inclusive as criadas ao editar um lead).
-(function(){function incluir(){document.querySelectorAll('select').forEach(function(s){if(s.querySelector('option[value="basico"]')&&!s.querySelector('option[value="completo"]')){var o=document.createElement('option');o.value='completo';o.textContent='Completo';s.appendChild(o);}});}incluir();if(window.MutationObserver){new MutationObserver(incluir).observe(document.body,{childList:true,subtree:true});}})();
-</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1523664019827551&ev=PageView&noscript=1"></noscript>
 <!-- Fim Meta Pixel -->
