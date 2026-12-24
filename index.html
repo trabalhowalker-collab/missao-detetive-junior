@@ -80,7 +80,7 @@
 <p class="gancho">Quando você tira a tela, ele briga.</p>
 <h1>100 missões secretas para o seu filho <span class="amarelo">pensar,</span> observar e se divertir <span class="vermelho">sem telas</span></h1>
 <p class="sub">Missão Detetive Júnior é um caderno imprimível de casos, pistas e mensagens em código para crianças de 5 a 10 anos. Você imprime uma ficha, e a aventura dura de 10 a 20 minutos.</p>
-<p class="meta">★ 12 livros • 461 páginas • 100% sem telas</p>
+<p class="meta">★ 13 livros • 492 páginas • 100% sem telas</p>
 <p class="detetives">🕵️‍♂️ 🔍 🕵️‍♀️</p>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
@@ -112,15 +112,15 @@
 <div class="hero-texto">
 <span class="selo">🕵️ CLUBE DE INVESTIGAÇÃO</span>
 <h2>MISSÃO DETETIVE JÚNIOR</h2>
-<p>100 missões secretas, 6 bônus e um guia para adultos: 12 livros imprimíveis para crianças de 5 a 10 anos pensarem, observarem e se divertirem sem telas.</p>
-<p class="meta">12 livros • 461 páginas • 100% sem telas • Crianças de 5 a 10 anos</p>
+<p>100 missões secretas, 6 bônus, 30 atividades para colorir e investigar e um guia para adultos: 13 livros imprimíveis para crianças de 5 a 10 anos pensarem, observarem e se divertirem sem telas.</p>
+<p class="meta">13 livros • 492 páginas • 100% sem telas • Crianças de 5 a 10 anos</p>
 <a class="btn-hero" href="#livros">▶ Ver os livros</a>
 </div>
 </section>
 <div class="aviso-temp" id="aviso-temp"></div>
 <section class="secao" id="destaque">
 <h3>Em destaque</h3>
-<p>Os 12 livros da coleção, prontos para baixar e imprimir.</p>
+<p>Os 13 livros da coleção, prontos para baixar e imprimir.</p>
 <div class="carrossel-wrap">
 <button class="seta esq" onclick="rolar(-1)" aria-label="Anterior">‹</button>
 <div class="carrossel" id="carrossel"></div>
@@ -150,11 +150,12 @@ var LIVROS=[
 {n:9,titulo:'Aventura de Férias',paginas:67,capa:'capas-novas/09-capa-nova.jpg',pdf:'09_Aventura_de_Ferias_PT-BR.pdf'},
 {n:10,titulo:'Kit do Detetive',paginas:5,capa:'capas-novas/10-capa-nova.jpg',pdf:'10_Kit_do_Detetive_PT-BR.pdf'},
 {n:11,titulo:'Diplomas',paginas:3,capa:'capas-novas/11-capa-nova.jpg',pdf:'11_Diplomas_PT-BR.pdf'},
-{n:12,titulo:'Guia para Adultos e Progresso',paginas:7,capa:'capas-novas/12-capa-nova.jpg',pdf:'12_Guia_para_Adultos_e_Progresso_PT-BR.pdf'}
+{n:12,titulo:'Guia para Adultos e Progresso',paginas:7,capa:'capas-novas/12-capa-nova.jpg',pdf:'12_Guia_para_Adultos_e_Progresso_PT-BR.pdf'},
+{n:13,titulo:'30 Atividades para Colorir e Investigar',paginas:31,capa:'capas-novas/13-capa-nova.svg',pdf:'13_30_Atividades_Colorir_e_Investigar_PT-BR.pdf'}
 ];
 var SESSAO=null;
 function botaoLivro(l){
-if(SESSAO&&SESSAO.tipo_acesso==='temporario'&&l.n!==1)return '<span class="btn-bloqueado">🔒 Disponível após o pagamento</span>';
+if(SESSAO&&SESSAO.tipo_acesso==='temporario'&&l.n!==13)return '<span class="btn-bloqueado">🔒 Disponível após o pagamento</span>';
 return '<a class="btn-baixar" href="'+STORAGE+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a>';
 }
 function cartao(l){
@@ -181,7 +182,7 @@ if(!v){msg.textContent='Digite o telefone ou o e-mail da compra.';return;}
 var r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identificador:v})});
 var j=await r.json();
 if(!r.ok||!j.ok){msg.textContent=j.erro||'Não foi possível entrar.';return;}
-SESSAO=j.sessao;
+SESSAO=j.sessao||j;
 mostrarMembros();
 }
 async function sair(){
@@ -194,17 +195,17 @@ async function verificarSessao(){
 var r=await fetch('/api/me');
 if(!r.ok)return;
 var j=await r.json();
-if(j.ok&&j.sessao){SESSAO=j.sessao;mostrarMembros();}
+if(j.ok&&(j.sessao||j.telefone||j.email)){SESSAO=j.sessao||j;mostrarMembros();}
 }
 function mostrarMembros(){
 document.getElementById('tela-login').classList.add('escondido');
 document.getElementById('tela-membros').classList.remove('escondido');
-document.getElementById('quem').textContent='Logado como: '+(SESSAO.identificador||'');
+document.getElementById('quem').textContent='Logado como: '+((SESSAO&&(SESSAO.identificador||SESSAO.telefone||SESSAO.tel||SESSAO.email))||'');
 renderizar();
 var aviso=document.getElementById('aviso-temp');
 if(SESSAO.tipo_acesso==='temporario'&&SESSAO.expira_em){
 var horas=Math.max(1,Math.ceil((new Date(SESSAO.expira_em).getTime()-Date.now())/3600000));
-aviso.textContent='⏳ Acesso temporário: o seu acesso expira em '+horas+' horas. O livro 01 (100 Missões) está liberado para baixar; os outros 11 livros liberam após o pagamento. O acesso pago é vitalício, sem expiração.';
+aviso.textContent='⏳ Acesso temporário: o seu acesso expira em '+horas+' horas. Baixe o livro de 30 atividades agora e efetue o pagamento para liberar os outros 12 livros. O acesso pago é vitalício, sem expiração.';
 aviso.style.display='block';
 if(window.fbq)fbq('track','ViewContent',{content_name:'area_membros_temporario'});
 }else{
