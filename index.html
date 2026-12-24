@@ -7,7 +7,8 @@
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#0D1D38;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}button{cursor:pointer}
 .login{min-height:100vh;background:#F8F1DE;color:#0D1D38;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px;position:relative;overflow:hidden;text-align:center}
-.login .estrelas{position:absolute;inset:0;pointer-events:none;font-size:22px;color:#D92B2B}
+.login .estrelas{position:absolute;inset:0;pointer-events:none;font-size:22px;color:#D92B2B;z-index:0}
+.login>*{position:relative;z-index:1}
 .login .estrelas span{position:absolute}
 .login .estrelas span:nth-child(1){top:12%;left:8%}.login .estrelas span:nth-child(2){top:22%;right:10%}.login .estrelas span:nth-child(3){top:52%;left:4%}.login .estrelas span:nth-child(4){top:62%;right:5%}.login .estrelas span:nth-child(5){top:82%;left:15%}.login .estrelas span:nth-child(6){top:88%;right:14%}
 .login .topo{display:flex;align-items:center;gap:8px;color:#0D1D38;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px}
@@ -79,6 +80,7 @@
 html,body{overflow-x:clip}
 .login{padding:22px 14px 32px}.login h1{font-size:30px}.login p.sub{font-size:15px}.login .caixa-login{padding:18px 14px}.login input#telefone{font-size:18px}.login button.entrar{font-size:17px}
 .login .personagens{gap:10px;margin:0 0 18px}.login .personagens img{width:120px}
+.login .estrelas span:nth-child(3),.login .estrelas span:nth-child(4){display:none}
 .rail{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:58px;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid #232329;padding:0;z-index:30}
 .rail .rail-logo{display:none}
 .conteudo{padding-bottom:78px}
