@@ -6,7 +6,7 @@
 <title>Missão Detetive Júnior — Área de Membros</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#0D1D38;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}button{cursor:pointer}
-.login{min-height:100vh;background:#0D1D38 url('imagens/image-01f866f2.png') center/cover no-repeat;color:#fff;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px;position:relative;overflow:hidden;text-align:center}.login::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,29,56,.85),rgba(13,29,56,.60) 40%,rgba(13,29,56,.82));z-index:0}
+.login{min-height:100vh;background:#0D1D38;color:#fff;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px;position:relative;overflow:hidden;text-align:center} 
 .login .estrelas{position:absolute;inset:0;pointer-events:none;font-size:22px;color:#F5B921;z-index:0}
 .login>*{position:relative;z-index:1}
 .login .estrelas span{position:absolute}
@@ -18,7 +18,7 @@
 .login h1 .amarelo{background:#F5B921;color:#0D1D38;padding:0 8px;border-radius:8px}.login h1 .vermelho{color:#FF6B5A}
 .login p.sub{color:#DCE3F0;font-size:17px;line-height:1.55;max-width:560px;margin:16px 0 6px}
 .login .meta{color:#F5B921;font-weight:800;margin:10px 0 18px}
-/* imagem de referência aprovada agora é o fundo em tela cheia da login */
+.login .foto-familia{display:block;width:100%;max-width:520px;height:auto;margin:22px auto 6px;border:3px solid #F5B921;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 /* esboço 2: imagem única na login, sem quadrados */
  
  
@@ -81,7 +81,7 @@
 @media(max-width:760px){
 html,body{overflow-x:clip}
 .login{padding:22px 14px 32px}.login h1{font-size:30px}.login p.sub{font-size:15px}.login .caixa-login{padding:18px 14px}.login input#telefone{font-size:18px}.login button.entrar{font-size:17px}
-/* fundo em tela cheia */
+.login .foto-familia{max-width:100%;border-radius:16px}
 .login .estrelas span:nth-child(3),.login .estrelas span:nth-child(4){display:none}
 .rail{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:58px;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid #232329;padding:0;z-index:30}
 .rail .rail-logo{display:none}
@@ -104,7 +104,7 @@ html,body{overflow-x:clip}
 <h1>100 missões secretas para o seu filho(a) <span class="amarelo">pensar,</span> observar e se divertir <span class="vermelho">sem telas</span></h1>
 <p class="sub">Missão Detetive Júnior é um caderno imprimível de casos, pistas e mensagens em código para crianças de 5 a 10 anos. Você imprime uma ficha, e a aventura dura de 10 a 20 minutos.</p>
 <div class="meta">★ 13 livros • 492 páginas • 100% sem telas</div>
-<!-- imagem de referência aprovada agora é o fundo em tela cheia da login -->
+<img class="foto-familia" src="imagens/media-generation-creative-realistic-sketch-for-0-0b80650a-4022-4551-8543-dfe33ea5836a.webp" alt="Detetives júnior saindo de uma lupa gigante, em estilo 3D realista">
 <p class="foto-legenda">A turma de detetives já está esperando por vocês.</p>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
