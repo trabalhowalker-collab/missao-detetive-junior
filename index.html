@@ -18,11 +18,11 @@
 .login h1 .amarelo{background:#F5B921;color:#0D1D38;padding:0 8px;border-radius:8px}.login h1 .vermelho{color:#FF6B5A}
 .login p.sub{color:#DCE3F0;font-size:17px;line-height:1.55;max-width:560px;margin:16px 0 6px}
 .login .meta{color:#F5B921;font-weight:800;margin:10px 0 18px}
-.login .foto-familia{display:flex;gap:12px;justify-content:center;align-items:flex-end;margin:0 0 6px}
-.login .foto-familia .detetive{width:104px;height:132px;border-radius:16px;border:3px solid #F5B921;box-shadow:0 8px 20px rgba(0,0,0,.4);background-color:#F8F1DE}
-.login .foto-familia .menino{background:url('capas-novas/01-capa-nova.jpg') no-repeat;background-size:500% auto;background-position:50% 61%}
-.login .foto-familia .menina{background:url('capas-novas/13-capa-nova.jpg') no-repeat;background-size:500% auto;background-position:59% 60%}
-.login .foto-familia .crianca{width:120px;height:152px;object-fit:cover;object-position:center 28%;border-radius:16px;border:3px solid #F5B921;box-shadow:0 10px 24px rgba(0,0,0,.45);transform:translateY(-8px);background:#F8F1DE}
+.login .foto-familia{display:block;width:100%;max-width:520px;height:auto;margin:0 auto 6px;border-radius:20px;border:3px solid #F5B921;box-shadow:0 10px 24px rgba(0,0,0,.45);background:#0D1D38}
+/* esboço 2: imagem única na login, sem quadrados */
+ 
+ 
+ 
 .login .foto-legenda{color:#DCE3F0;font-size:14px;margin:0 0 20px}
 .login .caixa-login{background:#12294D;border:2px solid #F5B921;border-radius:16px;padding:22px 20px;width:100%;max-width:480px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .login .caixa-login h2{margin:0 0 6px;font-size:22px;color:#fff}
@@ -81,7 +81,7 @@
 @media(max-width:760px){
 html,body{overflow-x:clip}
 .login{padding:22px 14px 32px}.login h1{font-size:30px}.login p.sub{font-size:15px}.login .caixa-login{padding:18px 14px}.login input#telefone{font-size:18px}.login button.entrar{font-size:17px}
-.login .foto-familia{gap:8px}.login .foto-familia .detetive{width:84px;height:108px}.login .foto-familia .crianca{width:96px;height:124px;transform:translateY(-6px)}
+.login .foto-familia{max-width:100%;border-radius:16px}
 .login .estrelas span:nth-child(3),.login .estrelas span:nth-child(4){display:none}
 .rail{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:58px;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid #232329;padding:0;z-index:30}
 .rail .rail-logo{display:none}
@@ -104,7 +104,7 @@ html,body{overflow-x:clip}
 <h1>100 missões secretas para o seu filho(a) <span class="amarelo">pensar,</span> observar e se divertir <span class="vermelho">sem telas</span></h1>
 <p class="sub">Missão Detetive Júnior é um caderno imprimível de casos, pistas e mensagens em código para crianças de 5 a 10 anos. Você imprime uma ficha, e a aventura dura de 10 a 20 minutos.</p>
 <div class="meta">★ 13 livros • 492 páginas • 100% sem telas</div>
-<div class="foto-familia"><div class="detetive menino" role="img" aria-label="Menino detetive de chapéu marrom com lupa"></div><img class="crianca" src="https://images.unsplash.com/photo-1624272949900-9ae4c56397e8?auto=format&fit=crop&w=600&q=80" alt="Criança sorrindo olhando para a câmera"><div class="detetive menina" role="img" aria-label="Menina detetive"></div></div>
+<img class="foto-familia" src="imagens/media-generation-creative-realistic-sketch-for-0-0b80650a-4022-4551-8543-dfe33ea5836a.webp" alt="Detetives júnior saindo de uma lupa gigante, em estilo 3D realista">
 <p class="foto-legenda">A turma de detetives já está esperando por vocês.</p>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
@@ -116,7 +116,7 @@ html,body{overflow-x:clip}
 <div class="aviso">💡 É simples: clique no link, digite seu telefone, sem senha, clique em Baixar PDF e imprima aí na sua casa.</div>
 <div class="ajuda">Problemas com o PDF? <a href="https://wa.me/5563981448465" target="_blank" rel="noopener">Fale com a gente no WhatsApp</a>.</div>
 </div>
-<footer>Missão Detetive Júnior — Área de membros • Atividades imprimíveis para crianças • Foto: Mieke Campbell / Unsplash</footer>
+<footer>Missão Detetive Júnior — Área de membros • Atividades imprimíveis para crianças</footer>
 </div>
 <div class="membros escondido" id="tela-membros">
 <div class="app">
