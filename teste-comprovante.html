@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Teste do comprovante</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:640px;margin:20px auto;padding:0 12px}label{display:block;font-weight:700;margin:10px 0 4px}input,select{width:100%;padding:10px;font-size:16px}button{padding:12px 16px;font-size:16px;margin:10px 6px 0 0;cursor:pointer}pre{background:#f1f5fb;padding:12px;white-space:pre-wrap;word-break:break-word}</style>
+</head>
+<body>
+<h1>Teste do webhook do comprovante</h1>
+<p>POST /api/comprovante — página temporária de teste (apagar depois).</p>
+<label for="token">Token (COMPROVANTE_SECRET)</label>
+<input type="password" id="token" autocomplete="off">
+<label for="telefone">Telefone</label>
+<input id="telefone" value="(11) 90000-1111">
+<label for="valor">Valor</label>
+<select id="valor"><option value="19.90">19.90</option><option value="14.90">14.90</option></select>
+<label for="plano">Plano</label>
+<select id="plano"><option value="completo">completo</option><option value="basico">basico</option></select>
+<div><button onclick="enviar(false)">Enviar (token na query)</button><button onclick="enviar(true)">Enviar com token errado</button></div>
+<pre id="saida">Aguardando...</pre>
+<script>
+async function enviar(errado){
+  var t=document.getElementById('token').value;
+  var url='/api/comprovante?token='+encodeURIComponent(errado?'TOKEN-ERRADO':t);
+  var corpo={telefone:document.getElementById('telefone').value,valor:document.getElementById('valor').value,plano:document.getElementById('plano').value};
+  var r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)});
+  var j=await r.json();
+  document.getElementById('saida').textContent='HTTP '+r.status+'\n'+JSON.stringify(j,null,2);
+}
+</script>
+</body>
+</html>
