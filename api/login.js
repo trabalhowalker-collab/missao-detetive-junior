@@ -3,6 +3,7 @@
 // Acesso temporário: se expira_em estiver no passado, o login é negado mesmo com status pago.
 const lib = require('./_lib');
 
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return lib.json(res, 405, { ok: false, erro: 'Método não permitido.' });
   const corpo = await lib.lerCorpo(req);
@@ -22,7 +23,7 @@ module.exports = async (req, res) => {
   const { data, error } = await consulta;
   if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao consultar o acesso.' });
   if (!data || data.status !== 'pago') {
-    return lib.json(res, 403, { ok: false, erro: 'Este telefone ou e-mail ainda não foi aprovado. Aguarde a liberação do responsável após a confirmação da compra.' });
+    return lib.json(res, 403, { ok: false, erro: 'Não encontramos esse telefone ou e-mail. Confira o número digitado e tente de novo.' });
   }
   if (data.expira_em && Date.parse(data.expira_em) <= Date.now()) {
     return lib.json(res, 403, { ok: false, erro: 'Seu acesso temporário expirou. Efetue o pagamento para liberar o acesso completo.' });
