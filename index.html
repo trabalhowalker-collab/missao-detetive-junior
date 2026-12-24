@@ -6,20 +6,23 @@
 <title>Missão Detetive Júnior — Área de Membros</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#0D1D38;color:#fff;font-family:system-ui,-apple-system,Arial,sans-serif}button{cursor:pointer}
-.login{min-height:100vh;background:#0D1D38;color:#fff;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px;position:relative;overflow:hidden;text-align:center}
-.login .estrelas{position:absolute;inset:0;pointer-events:none;font-size:22px;color:#F5B921}
+.login{min-height:100vh;background:#F8F1DE;color:#0D1D38;display:flex;flex-direction:column;align-items:center;padding:28px 18px 40px;position:relative;overflow:hidden;text-align:center}
+.login .estrelas{position:absolute;inset:0;pointer-events:none;font-size:22px;color:#D92B2B}
 .login .estrelas span{position:absolute}
 .login .estrelas span:nth-child(1){top:12%;left:8%}.login .estrelas span:nth-child(2){top:22%;right:10%}.login .estrelas span:nth-child(3){top:52%;left:4%}.login .estrelas span:nth-child(4){top:62%;right:5%}.login .estrelas span:nth-child(5){top:82%;left:15%}.login .estrelas span:nth-child(6){top:88%;right:14%}
-.login .topo{display:flex;align-items:center;gap:8px;color:#F5B921;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px}
+.login .topo{display:flex;align-items:center;gap:8px;color:#0D1D38;font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:15px}
 .login .topo .lupa{background:#F5B921;border-radius:50%;width:38px;height:38px;display:flex;align-items:center;justify-content:center;font-size:21px}
-.login .gancho{color:#F5B921;font-weight:800;margin:20px 0 8px;font-size:17px}
-.login h1{font-size:42px;line-height:1.15;margin:0;max-width:640px}
-.login h1 .amarelo{color:#F5B921}.login h1 .vermelho{color:#D92B2B}
-.login p.sub{color:#e8ecf3;font-size:17px;line-height:1.55;max-width:560px;margin:16px 0 6px}
-.login .meta{color:#F5B921;font-weight:800;margin:10px 0 18px}
-.login .detetives{font-size:38px;letter-spacing:10px;margin:0 0 22px}
+.login .gancho{color:#D92B2B;font-weight:800;margin:20px 0 8px;font-size:17px}
+.login h1{font-size:42px;line-height:1.15;margin:0;max-width:640px;color:#0D1D38}
+.login h1 .amarelo{background:#F5B921;color:#0D1D38;padding:0 8px;border-radius:8px}.login h1 .vermelho{color:#D92B2B}
+.login p.sub{color:#2A3A5C;font-size:17px;line-height:1.55;max-width:560px;margin:16px 0 6px}
+.login .meta{color:#D92B2B;font-weight:800;margin:10px 0 18px}
+.login .personagens{display:flex;gap:14px;justify-content:center;margin:0 0 22px}
+.login .personagens img{width:150px;aspect-ratio:210/297;object-fit:cover;border-radius:14px;border:3px solid #F5B921;box-shadow:0 8px 20px rgba(13,29,56,.25);background:#fff}
+.login .personagens img:first-child{transform:rotate(-3deg)}
+.login .personagens img:last-child{transform:rotate(3deg)}
 .login .caixa-login{background:#12294D;border:2px solid #F5B921;border-radius:16px;padding:22px 20px;width:100%;max-width:480px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.login .caixa-login h2{margin:0 0 6px;font-size:22px}
+.login .caixa-login h2{margin:0 0 6px;font-size:22px;color:#fff}
 .login .caixa-login p{margin:0 0 14px;color:#e8ecf3;font-size:15px}
 .login label{display:block;text-align:left;font-weight:700;color:#F5B921;margin:6px 0}
 .login input#telefone{width:100%;padding:15px;font-size:18px;border:2px solid #F5B921;border-radius:12px;background:#0D1D38;color:#fff;text-align:center}
@@ -27,7 +30,7 @@
 .login .aviso{color:#e8ecf3;font-size:14px;margin:14px 0 0}
 .login .erro{color:#ff8f8f;font-weight:700;min-height:20px;margin:10px 0 0}
 .login .ajuda{color:#e8ecf3;font-size:14px;margin:10px 0 0}.login .ajuda a{color:#F5B921;font-weight:700}
-.login footer{margin-top:26px;color:#c6d0e0;font-size:13px}
+.login footer{margin-top:26px;color:#5A6478;font-size:13px}
 .escondido{display:none!important}
 .membros{background:#0A0A0E;min-height:100vh;color:#fff}
 .app{display:flex}
@@ -75,6 +78,7 @@
 @media(max-width:760px){
 html,body{overflow-x:clip}
 .login{padding:22px 14px 32px}.login h1{font-size:30px}.login p.sub{font-size:15px}.login .caixa-login{padding:18px 14px}.login input#telefone{font-size:18px}.login button.entrar{font-size:17px}
+.login .personagens{gap:10px;margin:0 0 18px}.login .personagens img{width:120px}
 .rail{position:fixed;left:0;right:0;bottom:0;top:auto;width:100%;height:58px;flex-direction:row;justify-content:space-around;border-right:0;border-top:1px solid #232329;padding:0;z-index:30}
 .rail .rail-logo{display:none}
 .conteudo{padding-bottom:78px}
@@ -96,7 +100,7 @@ html,body{overflow-x:clip}
 <h1>100 missões secretas para o seu filho <span class="amarelo">pensar,</span> observar e se divertir <span class="vermelho">sem telas</span></h1>
 <p class="sub">Missão Detetive Júnior é um caderno imprimível de casos, pistas e mensagens em código para crianças de 5 a 10 anos. Você imprime uma ficha, e a aventura dura de 10 a 20 minutos.</p>
 <div class="meta">★ 13 livros • 492 páginas • 100% sem telas</div>
-<div class="detetives">🕵️‍♂️ 🔍 🕵️‍♀️</div>
+<div class="personagens"><img src="capas-novas/01-capa-nova.jpg" alt="Menino detetive de chapéu marrom com lupa"><img src="capas-novas/13-capa-nova.jpg" alt="Menino e menina detetives"></div>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
 <p>Digite o número de celular ou e-mail usado na compra.<br><b>Sem senha — você entra na hora</b> e já baixa o livro de 30 atividades para colorir e investigar.</p>
