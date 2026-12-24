@@ -2,10 +2,12 @@
 // Valida o hottok e trata: compra aprovada (libera e grava plano e upsell),
 // reembolso e chargeback (bloqueiam o acesso) e cancelamento (bloqueia).
 // Compra repetida não duplica o registro: busca por telefone ou e-mail e atualiza.
+// Compra aprovada transforma acesso temporário em PERMANENTE: limpa expira_em.
 // Observação: o tratamento de reembolso/chargeback aqui é operacional, para os
 // eventos que a Hotmart reportar (outros meios de pagamento). No Pix não há reembolso.
 const lib = require('./_lib');
 
+// Contato do comprador: e-mail e/ou telefone normalizados.
 function extrairContato(dados) {
   const comprador = (dados && (dados.buyer || dados.comprador)) || {};
   const email = lib.normalizarEmail(comprador.email || dados.email || '');
@@ -57,11 +59,13 @@ module.exports = async (req, res) => {
     const upsells = Array.isArray(existente.upsells) ? existente.upsells.slice() : [];
     let novoPlano = existente.plano || plano;
     if (status === 'pago' && plano !== 'basico' && plano !== existente.plano && !upsells.includes(plano)) upsells.push(plano);
-    const { error } = await sb.from('acessos').update({ status, plano: novoPlano, upsells, origem: 'hotmart', atualizado_em: agora }).eq('id', existente.id);
+    const patch = { status, plano: novoPlano, upsells, origem: 'hotmart', atualizado_em: agora };
+    if (status === 'pago') { patch.tipo_acesso = 'permanente'; patch.expira_em = null; }
+    const { error } = await sb.from('acessos').update(patch).eq('id', existente.id);
     if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao atualizar o acesso.' });
     return lib.json(res, 200, { ok: true, evento, id: existente.id, status });
   }
-  const { data, error } = await sb.from('acessos').insert({ telefone: contato.telefone, email: contato.email, plano, status, upsells: [], origem: 'hotmart' }).select('id').single();
+  const { data, error } = await sb.from('acessos').insert({ telefone: contato.telefone, email: contato.email, plano, status, tipo_acesso: 'permanente', expira_em: null, upsells: [], origem: 'hotmart' }).select('id').single();
   if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao gravar o acesso.' });
   return lib.json(res, 200, { ok: true, evento, id: data.id, status });
 };
