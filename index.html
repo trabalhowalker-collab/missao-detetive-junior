@@ -37,13 +37,13 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 .app{display:flex;max-width:1280px;margin:0 auto;min-height:100vh}
 .rail{width:64px;flex:0 0 64px;background:#0E0E13;border-right:1px solid #1F1F26;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:6px;position:sticky;top:0;height:100vh}
 .rail-logo{font-size:24px;background:#F5B921;border-radius:12px;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
-.rail-item{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;padding:9px 0;color:#8E8E9A;text-decoration:none;font-size:10px;border:0;background:none;cursor:pointer;border-left:3px solid transparent}
-.rail-item .ic{font-size:19px}
+.rail-item{display:flex;flex-direction:column;align-items:center;gap:3px;width:52px;padding:9px 0;color:#8E8E9A;text-decoration:none;font-size:10px;border-left:3px solid transparent}
+.rail-item.ic{font-size:19px}
 .rail-item.ativo{color:#fff;border-left-color:#D92B2B;background:#1A1A20;border-radius:0 10px 10px 0}
 .app-main{flex:1;min-width:0}
 .topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:16px;height:56px;padding:0 20px;background:rgba(10,10,14,.94);border-bottom:1px solid #1F1F26;backdrop-filter:blur(8px)}
 .brand{white-space:nowrap;font-weight:900;letter-spacing:1.5px;font-size:15px;flex:0 0 auto;min-width:280px}
-.brand-mark{background:#F5B921;border-radius:10px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;vertical-align:middle;margin-right:10px}
+.brand-mark{background:#F5B921;border-radius:50%;width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;font-size:19px;vertical-align:middle;margin-right:10px}
 .busca{flex:1;max-width:520px;display:flex;align-items:center;gap:8px;background:#17171C;border:1px solid #26262E;border-radius:999px;padding:9px 14px}
 .busca input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:14px;font-family:inherit}
 .busca input::placeholder{color:#8E8E9A}
@@ -55,10 +55,10 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 .conteudo{padding:20px;max-width:1060px;margin:0 auto}
 .hero{position:relative;overflow:hidden;border-radius:20px;padding:38px 34px 30px;background:linear-gradient(90deg,#0D1D38 0%,rgba(13,29,56,.94) 45%,rgba(13,29,56,.45) 72%,rgba(13,29,56,.08) 100%),url('capas-novas/01-capa-nova.jpg') right center/cover no-repeat,linear-gradient(115deg,#0D1D38,#12294D)}
 .hero:before{content:"★★★★★";position:absolute;top:16px;right:24px;color:#F5B921;letter-spacing:6px;font-size:14px}
-.hero:after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.4px);background-size:26px 26px;opacity:.35;pointer-events:none}
-.hero>*{position:relative;z-index:1}
+.hero:after{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.4px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.hero{position:relative;z-index:1}
 .hero-selo{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(245,185,33,.7);color:#F5B921;border-radius:999px;padding:6px 14px;font-size:12px;font-weight:800;letter-spacing:2px}
-.hero h2{font-size:52px;line-height:1.02;margin:16px 0 12px;font-weight:900;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+.hero h2{font-size:52px;line-height:1.02;margin:16px 0 12px;font-weight:900;text-shadow:0 2px 12px rgba(0,0,0,.55)}
 .hero p{margin:0 0 10px;font-size:17px;color:rgba(255,255,255,.92);max-width:640px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .hero-meta{color:#F5B921;font-weight:700;font-size:14px}
 .btn-hero{margin-top:18px;background:#F5B921;color:#201D38;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:800;cursor:pointer}
@@ -79,34 +79,43 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .livro{background:#141419;border:1px solid #232329;border-radius:16px;padding:18px}
 .livro-capa{width:100%;aspect-ratio:210/297;object-fit:cover;border-radius:12px;display:block}
-.livro h4{margin:14px 0 0;font-size:16px;line-height:1.3}
+.livro h4{margin:14px 0;font-size:16px;line-height:1.3}
 .livro .desc{color:#8E8E9A;font-size:13px;margin:8px 0 0;line-height:1.45}
 .btn-baixar{display:block;text-align:center;text-decoration:none;width:100%;margin-top:12px;background:#D92B2B;color:#fff;border:0;border-radius:999px;padding:11px;font-weight:700;cursor:pointer;font-size:14px}
 .btn-baixar:hover{filter:brightness(1.12)}
+.btn-bloqueado{display:block;text-align:center;width:100%;margin-top:12px;background:#2A2A32;color:#8E8E9A;border:1px dashed #55555F;border-radius:999px;padding:11px;font-weight:700;font-size:14px;cursor:not-allowed}
 .aviso{background:#141419;border:1px solid #3A2E10;border-radius:14px;padding:16px 18px;color:#F5D67A;font-size:14px;line-height:1.5;margin-top:28px}
+.aviso-temp{background:#FEF3C7;color:#92400E;border:1px solid #F5B921;border-radius:14px;padding:14px 18px;font-weight:700;font-size:15px;line-height:1.5;margin-bottom:16px}
 .rodape-membros{text-align:center;color:#8E8E9A;font-size:13px;margin:26px 0 8px}
 @media(max-width:760px){.rail{display:none}.brand{font-size:0;min-width:0}.busca{max-width:none}.quem{display:none}.hero{padding:28px 20px}.hero h2{font-size:34px}.conteudo{padding:14px}.cartaz{flex-basis:150px}h1{font-size:34px}}
 </style>
 </head>
 <body>
-<div class="estrelas" aria-hidden="true"><span style="top:12%;left:8%">★</span><span style="top:20%;left:85%">✦</span><span style="top:35%;left:15%">★</span><span style="top:55%;left:90%">★</span><span style="top:70%;left:10%">★</span><span style="top:85%;left:80%">★</span></div>
+<div class="estrelas" aria-hidden="true">
+<span style="top:12%;left:8%;font-size:18px">★</span>
+<span style="top:22%;left:88%;font-size:22px">★</span>
+<span style="top:64%;left:4%;font-size:15px">★</span>
+<span style="top:74%;left:92%;font-size:19px">★</span>
+<span style="top:38%;left:94%;font-size:14px">★</span>
+<span style="top:84%;left:16%;font-size:20px">★</span>
+</div>
 <main>
 <section id="tela-login" class="login">
 <div class="selo"><span class="lupa">🔍</span><span class="clube">CLUBE DE INVESTIGAÇÃO</span></div>
-<p class="gancho">Quando você tira a tela, ele briga?</p>
-<h1>100 missões secretas<br>para o seu filho <span class="amarelo">pensar,<br>observar e se divertir</span><br><span class="vermelho">sem telas</span></h1>
+<p class="gancho">Quando você tira a tela, ele briga.</p>
+<h1>100 missões secretas<br>para o seu filho <span class="amarelo">pensar</span>,<br>observar e se divertir<br><span class="vermelho">sem telas</span></h1>
 <p class="subtitulo">Missão Detetive Júnior é um caderno imprimível de casos, pistas e mensagens em código para crianças de 5 a 10 anos. Você imprime uma ficha, e a aventura dura de 10 a 20 minutos.</p>
 <p class="selos-mini">★ 12 livros • 461 páginas • 100% sem telas</p>
-<p class="detectives">🕵️ 🔍 🕵️</p>
+<p class="detectives">🕵️‍♂️ 🔍 🕵️‍♀️</p>
 <div class="caixa-login">
 <h2>Entrar na área de membros</h2>
-<p class="instrucao">Digite o número de celular ou o e-mail usado na compra.<br><b>Não usamos senha.</b></p>
+<p class="instrucao">Digite o número de celular ou e-mail usado na compra.<br><b>Não usamos senha.</b></p>
 <label for="telefone">Telefone (com DDD) ou e-mail da compra</label>
 <input type="text" id="telefone" placeholder="(11) 99999-9999 ou e-mail" autocomplete="username">
 <button id="btn-entrar" onclick="entrar()">Entrar na área de membros</button>
 <p id="msg-login" class="erro"></p>
-</div>
 <p class="aviso-login">🔒 O acesso é liberado pelo responsável após a aprovação do seu número.</p>
+</div>
 </section>
 <p class="rodape">Missão Detetive Júnior — Área de membros • Atividades imprimíveis para crianças</p>
 </main>
@@ -121,10 +130,11 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 <div class="app-main">
 <header class="topbar">
 <div class="brand"><span class="brand-mark">🔍</span> MISSÃO DETETIVE JÚNIOR</div>
-<div class="busca"><span>🔍</span><input id="busca" type="text" placeholder="Pesquisar livros e missões..." oninput="render()"></div>
+<div class="busca">🔍<span></span><input id="busca" type="text" placeholder="Pesquisar livros e missões..." oninput="render()"></div>
 <div class="topbar-direita"><span class="avatar">🕵️</span><span class="quem" id="tel-logado"></span><button class="btn-sair" onclick="sair()">Sair</button></div>
 </header>
 <div class="conteudo">
+<div id="aviso-temp" class="aviso-temp escondido"></div>
 <section class="hero">
 <span class="hero-selo">🕵️ CLUBE DE INVESTIGAÇÃO</span>
 <h2>MISSÃO<br>DETETIVE JÚNIOR</h2>
@@ -137,10 +147,10 @@ input#telefone::placeholder{color:rgba(255,255,255,.45)}
 <div class="carrossel" id="carrossel"></div>
 </section>
 <section class="secao" id="livros">
-<div class="secao-cab"><div><h3>Todos os livros</h3><p>Clique em “Baixar PDF” no livro desejado para baixar e imprimir em casa.</p></div></div>
+<div class="secao-cab"><div><h3>Todos os livros</h3><p>Clique em "Baixar PDF" no livro desejado para baixar e imprimir em casa.</p></div></div>
 <div class="grade" id="lista-livros"></div>
 </section>
-<div class="aviso">Os 12 livros já estão disponíveis para download. Abra o livro desejado e clique em “Baixar PDF” — você pode imprimir as páginas em casa.</div>
+<div class="aviso">Os 12 livros já estão disponíveis para download. Abra o livro desejado e clique em "Baixar PDF" — você pode imprimir as páginas em casa.</div>
 <p class="rodape-membros">Missão Detetive Júnior — Área de membros • Atividades imprimíveis para crianças • Pagamento único, acesso vitalício.</p>
 </div>
 </div>
@@ -162,14 +172,19 @@ const LIVROS=[
 {n:11,t:'11 — Diplomas',p:3,d:'Diplomas para celebrar cada conquista.',capa:'capas-novas/11-capa-nova.jpg',pdf:STORAGE+'11_Diplomas_PT-BR.pdf'},
 {n:12,t:'12 — Guia para Adultos e Progresso',p:7,d:'Como acompanhar e celebrar o progresso.',capa:'capas-novas/12-capa-nova.jpg',pdf:STORAGE+'12_Guia_para_Adultos_e_Progresso_PT-BR.pdf'}
 ];
+let SESSAO=null;
 function rolarCarrossel(d){document.getElementById('carrossel').scrollBy({left:d*240,behavior:'smooth'})}
+function botaoLivro(l){
+if(SESSAO&&SESSAO.tipo_acesso==='temporario'&&l.n!==1)return '<span class="btn-bloqueado">🔒 Disponível após o pagamento</span>';
+return '<a class="btn-baixar" href="'+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a>';
+}
 function render(){
 const busca=(document.getElementById('busca').value||'').toLowerCase();
-const lista=LIVROS.filter(l=>!busca||l.t.toLowerCase().includes(busca)||('0'+l.n).includes(busca));
+const lista=LIVROS.filter(l=>l.t.toLowerCase().includes(busca)||('0'+l.n).includes(busca));
 const car=document.getElementById('carrossel');
-if(car){car.innerHTML=lista.map(l=>{return '<article class="cartaz"><div class="cartaz-capa"><img src="'+l.capa+'" alt="Capa de '+l.t+'"></div><div class="cartaz-corpo"><h4>'+l.t+'</h4><a class="btn-baixar" href="'+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a></div></article>'}).join('')}
+if(car){car.innerHTML=lista.map(l=>{return '<article class="cartaz"><div class="cartaz-capa"><img src="'+l.capa+'" alt="Capa de '+l.t+'"></div><div class="cartaz-corpo"><h4>'+l.t+'</h4>'+botaoLivro(l)+'</div></article>'}).join('')}
 const gl=document.getElementById('lista-livros');
-if(gl){gl.innerHTML=lista.map(l=>{return '<article class="livro"><img class="livro-capa" src="'+l.capa+'" alt="Capa de '+l.t+'"><h4>'+l.t+'</h4><p class="desc">'+l.d+'</p><a class="btn-baixar" href="'+l.pdf+'" target="_blank" rel="noopener">⬇ Baixar PDF</a></article>'}).join('')}
+if(gl){gl.innerHTML=lista.map(l=>{return '<article class="livro"><img class="livro-capa" src="'+l.capa+'" alt="Capa de '+l.t+'"><h4>'+l.t+'</h4><p class="desc">'+l.d+'</p>'+botaoLivro(l)+'</article>'}).join('')}
 }
 async function entrar(){
 const campo=document.getElementById('telefone');const msg=document.getElementById('msg-login');
@@ -178,14 +193,21 @@ msg.textContent='Verificando...';
 try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({identificador:valor})});const d=await r.json();if(!r.ok||!d.ok){msg.textContent=d.erro||'Não foi possível entrar. Tente novamente.';return}mostrarMembros(d)}catch(e){msg.textContent='Erro de conexão. Tente novamente.'}
 }
 function mostrarMembros(sessao){
+SESSAO=sessao;
 document.getElementById('tela-login').style.display='none';document.querySelector('main').style.display='none';
 document.getElementById('tela-membros').classList.remove('escondido');
 document.getElementById('tel-logado').textContent='Logado como: '+(sessao.telefone||sessao.email||'');
+var aviso=document.getElementById('aviso-temp');
+if(sessao.tipo_acesso==='temporario'&&sessao.expira_em){
+var horas=Math.max(1,Math.ceil((new Date(sessao.expira_em).getTime()-Date.now())/3600000));
+aviso.textContent='⏳ Acesso temporário — expira em '+horas+' horas. Baixe o livro 01 agora e efetue o pagamento para liberar os outros 11 livros.';
+aviso.classList.remove('escondido');
+}else{aviso.classList.add('escondido');}
 if(window.fbq){fbq('track','ViewContent',{content_name:'Area de membros'})}
 render();
 }
 async function verificarSessao(){
-try{const r=await fetch('/api/me');const d=await r.json();if(r.ok&&d.ok){mostrarMembros(d)}else{document.getElementById('tela-membros').classList.add('escondido');document.querySelector('main').style.display='';document.getElementById('tela-login').style.display=''}}catch(e){}
+try{const r=await fetch('/api/me');const d=await r.json();if(r.ok&&d.ok){mostrarMembros(d)}else{document.getElementById('tela-membros').classList.add('escondido');document.querySelector('main').style.display='';document.getElementById('tela-login').style.display='';if(d&&d.erro&&d.erro.indexOf('expirou')!==-1){document.getElementById('msg-login').textContent=d.erro;}}}catch(e){}
 }
 async function sair(){try{await fetch('/api/logout',{method:'POST'})}catch(e){}location.reload()}
 verificarSessao();
