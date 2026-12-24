@@ -1,5 +1,6 @@
 // Painel admin — leads: GET lista (busca, filtro por status e plano, totais, cache de 3 min)
-// e POST ações: marcar pago, reembolsar, bloquear, excluir, editar plano/upsell e pago em lote.
+// e POST ações: marcar pago, reembolsar, bloquear, excluir, editar plano/upsell, pago em lote
+// e acesso temporário (12h/24h). Marcar como pago vira PERMANENTE e limpa expira_em.
 // Protegido pelo cookie admin (mdj_admin). Sem ele, 401.
 const lib = require('../_lib');
 
@@ -18,6 +19,13 @@ function normalizarContato(linha) {
   return { telefone, email };
 }
 
+// Expiração de um acesso temporário: agora + horas (12 ou 24). Permanente: null.
+function calcularExpiracao(tipo, horas) {
+  if (tipo !== 'temporario') return null;
+  const h = horas === 24 ? 24 : 12;
+  return new Date(Date.now() + h * 3600 * 1000).toISOString();
+}
+
 module.exports = async (req, res) => {
   if (!exigeAdmin(req)) return lib.json(res, 401, { ok: false, erro: 'Não autorizado.' });
   const sb = lib.supabase();
@@ -34,10 +42,10 @@ module.exports = async (req, res) => {
     if (plano) q = q.eq('plano', plano);
     if (busca) {
       const tel = lib.soDigitos(busca);
-      const texto = busca.replace(/[%_,]/g, '');
+      const texto = busca.replace(/[%_]/g, '');
       if (lib.ehEmail(busca)) q = q.eq('email', lib.normalizarEmail(busca));
-      else if (tel) q = q.or('telefone.ilike.%' + tel + '%,email.ilike.%' + texto + '%');
-      else q = q.or('email.ilike.%' + texto + '%,telefone.ilike.%' + texto + '%');
+      else if (tel) q = q.or(`telefone.ilike.%${tel}%,email.ilike.%${texto}%`);
+      else q = q.or(`email.ilike.%${texto}%,telefone.ilike.%${texto}%`);
     }
     const { data, error } = await q;
     if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao listar os leads.' });
@@ -55,6 +63,9 @@ module.exports = async (req, res) => {
     cache.clear();
     if (acao === 'pago-lote') {
       const plano = String(corpo.plano || 'basico');
+      const tipo = String(corpo.tipo_acesso || 'permanente') === 'temporario' ? 'temporario' : 'permanente';
+      const horas = parseInt(corpo.horas, 10) === 24 ? 24 : 12;
+      const expira = calcularExpiracao(tipo, horas);
       const linhas = String(corpo.itens || '').split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       let criados = 0, atualizados = 0, erros = 0;
       for (const linha of linhas) {
@@ -64,14 +75,14 @@ module.exports = async (req, res) => {
         if (c.telefone) { const r = await sb.from('acessos').select('id').eq('telefone', c.telefone).maybeSingle(); ex = r.data; }
         if (!ex && c.email) { const r = await sb.from('acessos').select('id').eq('email', c.email).maybeSingle(); ex = r.data; }
         if (ex) {
-          const { error } = await sb.from('acessos').update({ status: 'pago', plano, origem: 'admin-lote', atualizado_em: agora }).eq('id', ex.id);
+          const { error } = await sb.from('acessos').update({ status: 'pago', plano, tipo_acesso: tipo, expira_em: expira, origem: 'admin-lote', atualizado_em: agora }).eq('id', ex.id);
           if (error) erros++; else atualizados++;
         } else {
-          const { error } = await sb.from('acessos').insert({ telefone: c.telefone, email: c.email, plano, status: 'pago', upsells: [], origem: 'admin-lote' });
+          const { error } = await sb.from('acessos').insert({ telefone: c.telefone, email: c.email, plano, status: 'pago', tipo_acesso: tipo, expira_em: expira, upsells: [], origem: 'admin-lote' });
           if (error) erros++; else criados++;
         }
       }
-      return lib.json(res, 200, { ok: true, criados, atualizados, erros, total: linhas.length });
+      return lib.json(res, 200, { ok: true, criados, atualizados, erros, total: linhas.length, tipo_acesso: tipo, expira_em: expira });
     }
     const id = String(corpo.id || '');
     if (!id) return lib.json(res, 400, { ok: false, erro: 'Informe o id do lead.' });
@@ -80,17 +91,28 @@ module.exports = async (req, res) => {
       if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao excluir.' });
       return lib.json(res, 200, { ok: true });
     }
+    if (acao === 'temporario') {
+      const horas = parseInt(corpo.horas, 10) === 24 ? 24 : 12;
+      const expira = calcularExpiracao('temporario', horas);
+      const { error } = await sb.from('acessos').update({ status: 'pago', tipo_acesso: 'temporario', expira_em: expira, atualizado_em: agora }).eq('id', id);
+      if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao liberar temporário.' });
+      return lib.json(res, 200, { ok: true, status: 'pago', tipo_acesso: 'temporario', expira_em: expira });
+    }
     if (acao === 'editar') {
       const patch = { atualizado_em: agora };
       if (corpo.plano !== undefined) patch.plano = String(corpo.plano || '');
       if (corpo.upsells !== undefined) patch.upsells = Array.isArray(corpo.upsells) ? corpo.upsells : [];
+      if (corpo.tipo_acesso === 'permanente') { patch.tipo_acesso = 'permanente'; patch.expira_em = null; }
+      if (corpo.tipo_acesso === 'temporario') { patch.tipo_acesso = 'temporario'; patch.expira_em = calcularExpiracao('temporario', parseInt(corpo.horas, 10)); }
       const { error } = await sb.from('acessos').update(patch).eq('id', id);
       if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao editar.' });
       return lib.json(res, 200, { ok: true });
     }
     const mapa = { pago: 'pago', reembolsar: 'reembolsado', bloquear: 'bloqueado' };
     if (!mapa[acao]) return lib.json(res, 400, { ok: false, erro: 'Ação inválida.' });
-    const { error } = await sb.from('acessos').update({ status: mapa[acao], atualizado_em: agora }).eq('id', id);
+    const patch = { status: mapa[acao], atualizado_em: agora };
+    if (acao === 'pago') { patch.tipo_acesso = 'permanente'; patch.expira_em = null; }
+    const { error } = await sb.from('acessos').update(patch).eq('id', id);
     if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao atualizar o status.' });
     return lib.json(res, 200, { ok: true, status: mapa[acao] });
   }
