@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painel Admin — Missão Detetive Júnior</title>
 <style>
-*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0D1D38;color:#fff;min-height:100vh}main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}h1{color:#F5B921;margin:0 0 4px}h1 span{color:#fff}.sub{color:rgba(255,255,255,.75);margin:0 0 20px}.card{background:#12294D;border:2px solid #F5B921;border-radius:14px;padding:18px;margin:14px 0}.card h2{margin:0 0 10px;color:#fff}label{display:block;font-weight:700;margin:8px 0 4px;color:#F5B921}input,select,textarea{width:100%;padding:11px;font-size:15px;border:2px solid #F5B921;border-radius:10px;background:#0D1D38;color:#fff}textarea{min-height:110px;resize:vertical}button{background:#F5B921;color:#0D1D38;border:0;border-radius:10px;padding:11px 16px;font-size:15px;font-weight:800;cursor:pointer}button.vermelho{background:#D92B2B;color:#fff}button.cinza{background:#33415e;color:#fff}button.pequeno{padding:6px 10px;font-size:13px;margin:2px}.totais{display:flex;gap:12px;flex-wrap:wrap}.total{flex:1;min-width:140px;background:#fff;color:#0D1D38;border-radius:12px;padding:14px;text-align:center}.total b{font-size:26px;display:block}.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.filtros>div{flex:1;min-width:150px}table{width:100%;border-collapse:collapse;background:#fff;color:#2b2118;border-radius:12px;overflow:hidden}th,td{padding:9px 8px;text-align:left;font-size:14px;border-bottom:1px solid #e5e9f0;vertical-align:top}th{background:#0D1D38;color:#F5B921}.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}.tag.pago{background:#d9f2e3;color:#14532d}.tag.reembolsado{background:#fde8d7;color:#7c2d12}.tag.bloqueado{background:#fbd5d5;color:#7f1d1d}.erro{color:#ff7b7b;font-weight:700}.ok{color:#7be2a8;font-weight:700}.escondido{display:none}.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+*{box-sizing:border-box}body{font-family:system-ui,Arial,sans-serif;margin:0;background:#0D1D38;color:#fff;min-height:100vh}main{max-width:1000px;margin:0 auto;padding:24px 16px 60px}h1{color:#F5B921;margin:0 0 4px}h1 span{color:#fff}.sub{color:#e8ecf3;margin:0 0 20px}.card{background:#12294D;border:2px solid #F5B921;border-radius:14px;padding:18px;margin:14px 0}.card h2{margin:0 0 10px;color:#fff}label{display:block;font-weight:700;margin:8px 0 4px;color:#F5B921}input,select,textarea{width:100%;padding:11px;font-size:15px;border:2px solid #F5B921;border-radius:10px;background:#0D1D38;color:#fff}textarea{min-height:110px;resize:vertical}button{background:#F5B921;color:#0D1D38;border:0;border-radius:10px;padding:11px 10px;font-size:15px;font-weight:800;cursor:pointer}button.vermelho{background:#D92B2B;color:#fff}button.cinza{background:#33415e;color:#fff}button.pequeno{padding:6px 10px;font-size:13px;margin:2px}.totais{display:flex;gap:12px;flex-wrap:wrap}.total{flex:1;min-width:140px;background:#fff;color:#0D1D38;border-radius:12px;padding:14px;text-align:center}.total b{font-size:26px;display:block}.filtros{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.filtros>div{flex:1;min-width:150px}table{width:100%;border-collapse:collapse;background:#fff;color:#2b2118;border-radius:12px;overflow:hidden}th,td{padding:9px 8px;text-align:left;font-size:14px;border-bottom:1px solid #e5e9f0;vertical-align:top}th{background:#0D1D38;color:#F5B921}.tag{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:800}.tag.pago{background:#d9f2e3;color:#14532d}.tag.reembolsado{background:#fde8d7;color:#7c2d12}.tag.bloqueado{background:#fbd5d5;color:#7f1d1d}.tag.temp{background:#fef3c7;color:#92400e}.erro{color:#ff7b7b;font-weight:700}.ok{color:#7be2a8;font-weight:700}.escondido{display:none}.topo{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.aviso-temp{color:#F5D67A;font-size:14px;line-height:1.5;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -34,77 +34,95 @@
 <div><button onclick="carregar()">Buscar</button></div>
 </div>
 <p id="msg-lista"></p>
-<div style="overflow-x:auto"><table><thead><tr><th>Telefone</th><th>E-mail</th><th>Plano</th><th>Status</th><th>Upsells</th><th>Criado em</th><th>Ações</th></tr></thead><tbody id="linhas"></tbody></table></div>
+<div style="overflow-x:auto"><table><thead><tr><th>Telefone</th><th>E-mail</th><th>Plano</th><th>Status</th><th>Acesso</th><th>Upsells</th><th>Criado em</th><th>Ações</th></tr></thead><tbody id="linhas"></tbody></table></div>
 </div>
 <div class="card">
 <h2>Marcar vários como pagos</h2>
-<p>Cole telefones ou e-mails, um por linha, escolha o plano e salve tudo de uma vez.</p>
+<p>Cole telefones ou e-mails, um por linha, escolha o plano e o tipo de acesso e salve tudo de uma vez.</p>
 <label for="lote-itens">Telefones ou e-mails (um por linha)</label>
-<textarea id="lote-itens" placeholder="(11) 99999-9999
-comprador@exemplo.com"></textarea>
+<textarea id="lote-itens" placeholder="(11) 99999-9999 comprador@exemplo.com"></textarea>
 <label for="lote-plano">Plano</label>
 <select id="lote-plano"><option value="basico">Básico</option></select>
-<button style="margin-top:12px" onclick="salvarLote()">Salvar todos como pagos</button>
+<label for="lote-tipo">Tipo de acesso</label>
+<select id="lote-tipo"><option value="permanente">Permanente (pago, sem expiração)</option><option value="temporario-12">Temporário — 12 horas</option><option value="temporario-24">Temporário — 24 horas</option></select>
+<p class="aviso-temp">⚠️ No acesso temporário, o cliente vê as 12 capas e os títulos, mas só consegue baixar o livro 01 (100 Missões). Os outros 11 livros ficam com o download bloqueado ("Disponível após o pagamento") até o pagamento. Quando pagar, o acesso vira permanente e os 11 downloads liberam.</p>
+<button style="margin-top:12px" onclick="salvarLote()">Salvar todos</button>
 <p id="msg-lote"></p>
 </div>
 </section>
 </main>
 <script>
-function api(url, opt){ return fetch(url, Object.assign({headers:{'Content-Type':'application/json'}}, opt||{})); }
+function api(url,opt){return fetch(url,Object.assign({headers:{'Content-Type':'application/json'}},opt||{}));}
 async function entrar(){
-  var msg=document.getElementById('msg-senha');
-  var r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({senha:document.getElementById('senha').value})});
-  var j=await r.json();
-  if(!r.ok||!j.ok){msg.textContent=j.erro||'Não foi possível entrar.';return;}
-  document.getElementById('tela-senha').classList.add('escondido');
-  document.getElementById('tela-painel').classList.remove('escondido');
-  document.getElementById('btn-sair').classList.remove('escondido');
-  carregar();
+var msg=document.getElementById('msg-senha');
+var r=await api('/api/admin/login',{method:'POST',body:JSON.stringify({senha:document.getElementById('senha').value})});
+var j=await r.json();
+if(!r.ok||!j.ok){msg.textContent=j.erro||'Não foi possível entrar.';return;}
+document.getElementById('tela-senha').classList.add('escondido');
+document.getElementById('tela-painel').classList.remove('escondido');
+document.getElementById('btn-sair').classList.remove('escondido');
+carregar();
 }
-async function sair(){ await api('/api/admin/logout',{method:'POST'}); location.reload(); }
-function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+async function sair(){await api('/api/admin/logout',{method:'POST'});location.reload();}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function acessoHtml(l){
+if(l.tipo_acesso==='temporario'){
+var exp=l.expira_em?new Date(l.expira_em):null;
+if(exp&&exp.getTime()<=Date.now())return '<span class="tag bloqueado">Temp. expirado</span><br><small>'+esc(exp.toLocaleString('pt-BR'))+'</small>';
+var horas=exp?Math.max(1,Math.ceil((exp.getTime()-Date.now())/3600000)):0;
+return '<span class="tag temp">Temporário</span><br><small>expira em '+horas+'h<br>'+esc(exp?exp.toLocaleString('pt-BR'):'')+'</small>';
+}
+return '<span class="tag pago">Permanente</span>';
+}
 async function carregar(){
-  var q=new URLSearchParams({busca:document.getElementById('busca').value,status:document.getElementById('f-status').value,plano:document.getElementById('f-plano').value});
-  var r=await api('/api/admin/leads?'+q.toString());
-  var j=await r.json();
-  var msg=document.getElementById('msg-lista');
-  if(!r.ok||!j.ok){ msg.textContent=j.erro||'Erro ao carregar.'; msg.className='erro'; return; }
-  document.getElementById('t-leads').textContent=j.totais.leads;
-  document.getElementById('t-pagos').textContent=j.totais.pagos;
-  document.getElementById('t-reembolsos').textContent=j.totais.reembolsos;
-  msg.textContent=j.leads.length+' lead(s) encontrado(s).'; msg.className='ok';
-  document.getElementById('linhas').innerHTML=j.leads.map(function(l){
-    return '<tr><td>'+esc(l.telefone||'-')+'</td><td>'+esc(l.email||'-')+'</td><td>'+esc(l.plano||'-')+'</td><td><span class="tag '+esc(l.status)+'">'+esc(l.status)+'</span></td><td>'+esc((l.upsells||[]).join(', ')||'-')+'</td><td>'+esc((l.criado_em||'').slice(0,10))+'</td><td><button class="pequeno" onclick="acao(\''+l.id+'\',\'pago\')">Pago</button><button class="pequeno" onclick="acao(\''+l.id+'\',\'reembolsar\')">Reembolsar</button><button class="pequeno vermelho" onclick="acao(\''+l.id+'\',\'bloquear\')">Bloquear</button><button class="pequeno cinza" onclick="editar(\''+l.id+'\')">Editar</button><button class="pequeno vermelho" onclick="excluir(\''+l.id+'\')">Excluir</button></td></tr>';
-  }).join('');
+var q=new URLSearchParams({busca:document.getElementById('busca').value,status:document.getElementById('f-status').value,plano:document.getElementById('f-plano').value});
+var r=await api('/api/admin/leads?'+q.toString());
+var j=await r.json();
+var msg=document.getElementById('msg-lista');
+if(!r.ok||!j.ok){msg.textContent=j.erro||'Erro ao carregar.';msg.className='erro';return;}
+document.getElementById('t-leads').textContent=j.totais.leads;
+document.getElementById('t-pagos').textContent=j.totais.pagos;
+document.getElementById('t-reembolsos').textContent=j.totais.reembolsos;
+msg.textContent=j.leads.length+' lead(s) encontrado(s).';msg.className='ok';
+document.getElementById('linhas').innerHTML=j.leads.map(function(l){
+return '<tr><td>'+esc(l.telefone||'-')+'</td><td>'+esc(l.email||'-')+'</td><td>'+esc(l.plano||'-')+'</td><td><span class="tag '+esc(l.status)+'">'+esc(l.status)+'</span></td><td>'+acessoHtml(l)+'</td><td>'+esc((l.upsells||[]).join(', ')||'-')+'</td><td>'+esc((l.criado_em||'').slice(0,10))+'</td><td><button class="pequeno" onclick="acao(\''+l.id+'\',\'pago\')">Pago</button><button class="pequeno" onclick="temporario(\''+l.id+'\',12)">Temp 12h</button><button class="pequeno" onclick="temporario(\''+l.id+'\',24)">Temp 24h</button><button class="pequeno" onclick="acao(\''+l.id+'\',\'reembolsar\')">Reembolsar</button><button class="pequeno vermelho" onclick="acao(\''+l.id+'\',\'bloquear\')">Bloquear</button><button class="pequeno cinza" onclick="editar(\''+l.id+'\')">Editar</button><button class="pequeno vermelho" onclick="excluir(\''+l.id+'\')">Excluir</button></td></tr>';
+}).join('');
 }
-async function acao(id, a){
-  var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:a,id:id})});
-  var j=await r.json();
-  if(!r.ok||!j.ok){alert(j.erro||'Erro na ação.');return;}
-  carregar();
+async function acao(id,a){
+var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:a,id:id})});
+var j=await r.json();
+if(!r.ok||!j.ok){alert(j.erro||'Erro na ação.');return;}
+carregar();
 }
-async function excluir(id){ if(!confirm('Excluir este lead?'))return; await acao(id,'excluir'); }
+async function temporario(id,horas){
+var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'temporario',id:id,horas:horas})});
+var j=await r.json();
+if(!r.ok||!j.ok){alert(j.erro||'Erro ao liberar temporário.');return;}
+carregar();
+}
+async function excluir(id){if(!confirm('Excluir este lead?'))return;await acao(id,'excluir');}
 async function editar(id){
-  var plano=prompt('Novo plano (ex.: basico):');
-  if(plano===null)return;
-  var ups=prompt('Upsells separados por vírgula (ou vazio):');
-  if(ups===null)return;
-  var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'editar',id:id,plano:plano,upsells:ups.split(',').map(function(s){return s.trim();}).filter(Boolean)})});
-  var j=await r.json();
-  if(!r.ok||!j.ok){alert(j.erro||'Erro ao editar.');return;}
-  carregar();
+var plano=prompt('Novo plano (ex.: basico):');
+if(plano===null)return;
+var ups=prompt('Upsells separados por vírgula (ou vazio):');
+if(ups===null)return;
+var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'editar',id:id,plano:plano,upsells:ups.split(',').map(function(s){return s.trim();}).filter(Boolean)})});
+var j=await r.json();
+if(!r.ok||!j.ok){alert(j.erro||'Erro ao editar.');return;}
+carregar();
 }
 async function salvarLote(){
-  var msg=document.getElementById('msg-lote');
-  var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'pago-lote',itens:document.getElementById('lote-itens').value,plano:document.getElementById('lote-plano').value})});
-  var j=await r.json();
-  if(!r.ok||!j.ok){msg.textContent=j.erro||'Erro ao salvar.';msg.className='erro';return;}
-  msg.textContent='Pronto: '+j.criados+' criado(s), '+j.atualizados+' atualizado(s), '+j.erros+' erro(s), de '+j.total+' linha(s).';
-  msg.className='ok';
-  document.getElementById('lote-itens').value='';
-  carregar();
+var msg=document.getElementById('msg-lote');
+var tipo=document.getElementById('lote-tipo').value;
+var r=await api('/api/admin/leads',{method:'POST',body:JSON.stringify({acao:'pago-lote',itens:document.getElementById('lote-itens').value,plano:document.getElementById('lote-plano').value,tipo_acesso:tipo==='permanente'?'permanente':'temporario',horas:tipo==='temporario-24'?24:12})});
+var j=await r.json();
+if(!r.ok||!j.ok){msg.textContent=j.erro||'Erro ao salvar.';msg.className='erro';return;}
+msg.textContent='Pronto: '+j.criados+' criado(s), '+j.atualizados+' atualizado(s), '+j.erros+' erro(s), de '+j.total+' linha(s).';
+msg.className='ok';
+document.getElementById('lote-itens').value='';
+carregar();
 }
-(async function(){ var r=await api('/api/admin/login'); var j=await r.json(); if(j.admin){ document.getElementById('tela-senha').classList.add('escondido'); document.getElementById('tela-painel').classList.remove('escondido'); document.getElementById('btn-sair').classList.remove('escondido'); carregar(); } })();
+(async function(){var r=await api('/api/admin/login');var j=await r.json();if(j.admin){document.getElementById('tela-senha').classList.add('escondido');document.getElementById('tela-painel').classList.remove('escondido');document.getElementById('btn-sair').classList.remove('escondido');carregar();}})();
 </script>
 </body>
 </html>
