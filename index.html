@@ -184,7 +184,19 @@ if(r.ok&&j.ok&&(j.sessao||j.telefone||j.email)){SESSAO=j.sessao||j;mostrarMembro
 }catch(e){}
 }
 async function sair(){try{await fetch('/api/logout',{method:'POST'})}catch(e){}SESSAO=null;document.getElementById('tela-membros').classList.add('escondido');document.getElementById('tela-login').classList.remove('escondido')}
-verificarSessao();
+// Link magico (?token=...): entra direto na area de membros, sem pedir telefone/e-mail.
+(function(){
+var p=new URLSearchParams(location.search);
+var token=p.get('token');
+if(!token){verificarSessao();return;}
+fetch('/api/entrar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:token})})
+.then(function(r){return r.json();})
+.then(function(d){
+if(d&&d.ok){SESSAO=d;history.replaceState(null,'',location.pathname);mostrarMembros();}
+else{document.getElementById('erro').textContent=(d&&d.erro)||'Link inválido ou expirado. Entre com seu telefone ou e-mail.';verificarSessao();}
+})
+.catch(function(){document.getElementById('erro').textContent='Não foi possível entrar com o link. Entre com seu telefone ou e-mail.';verificarSessao();});
+})();
 setInterval(verificarSessao,15*60*1000);
 </script>
 <script>

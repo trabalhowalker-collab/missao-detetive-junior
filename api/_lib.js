@@ -62,6 +62,37 @@ function log400(rota, motivo, corpo) {
   }));
 }
 
+// Link magico: token assinado com SESSION_SECRET (mesmo HMAC da sessao).
+// Carrega telefone/e-mail, plano e tipo de acesso, e expira em `exp` (ms desde epoch).
+// Validade: 7 dias para acesso pago (permanente), 12 horas para acesso gratis (temporario).
+const LINK_MAGICO_PAGO_HORAS = 7 * 24;
+const LINK_MAGICO_GRATIS_HORAS = 12;
+function baseUrl(req) {
+  const proto = String((req.headers && req.headers['x-forwarded-proto']) || 'https').split(',')[0].trim() || 'https';
+  return proto + '://' + req.headers.host;
+}
+function gerarLinkMagico(base, dados) {
+  const horas = dados.tipo_acesso === 'temporario' ? LINK_MAGICO_GRATIS_HORAS : LINK_MAGICO_PAGO_HORAS;
+  const expira = Date.now() + horas * 3600 * 1000;
+  const token = assinar({
+    v: 1,
+    tipo: 'magico',
+    tel: dados.tel || dados.telefone || null,
+    email: dados.email || null,
+    plano: dados.plano || null,
+    tipo_acesso: dados.tipo_acesso || 'permanente',
+    exp: expira,
+  });
+  const raiz = String(base || '').replace(/\/+$/, '');
+  return { link: raiz + '/?token=' + encodeURIComponent(token), expira_em: new Date(expira).toISOString(), horas };
+}
+// Valida um token de link magico: assinatura, tipo e validade. Retorna o payload ou null.
+function validarLinkMagico(token) {
+  const d = verificar(token);
+  if (!d || d.tipo !== 'magico' || !d.exp || Number(d.exp) <= Date.now()) return null;
+  return d;
+}
+
 function supabase() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
@@ -134,4 +165,4 @@ function compararSeguro(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
-module.exports = { supabase, json, lerCorpo, lerCookies, assinar, verificar, cookieSessao, cookieAdmin, limparCookie, soDigitos, normalizarEmail, ehEmail, compararSeguro, SESSION_COOKIE, ADMIN_COOKIE, REVALIDAR_MS, normalizarTelefone, normalizarValor, campo, log400 };
+module.exports = { supabase, json, lerCorpo, lerCookies, assinar, verificar, cookieSessao, cookieAdmin, limparCookie, soDigitos, normalizarEmail, ehEmail, compararSeguro, SESSION_COOKIE, ADMIN_COOKIE, REVALIDAR_MS, normalizarTelefone, normalizarValor, campo, log400, gerarLinkMagico, validarLinkMagico, baseUrl, LINK_MAGICO_PAGO_HORAS, LINK_MAGICO_GRATIS_HORAS };

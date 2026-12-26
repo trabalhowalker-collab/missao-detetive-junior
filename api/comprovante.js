@@ -45,6 +45,8 @@ module.exports = async (req, res) => {
     const r2 = await sb.from('acessos').select('*').eq('email', email).maybeSingle();
     existente = r2.data || null;
   }
+  // Link magico (7 dias) para a Robychat mandar na mensagem de pagamento confirmado.
+  const magico = lib.gerarLinkMagico(lib.baseUrl(req), { tel: telefone, email, plano, tipo_acesso: 'permanente' });
   const agora = new Date().toISOString();
   if (existente) {
     // Pagamento confirmado vira PERMANENTE: limpa expira_em (mesma regra do webhook Hotmart).
@@ -52,9 +54,9 @@ module.exports = async (req, res) => {
     if (telefone && existente.telefone !== telefone) patch.telefone = telefone;
     const { error } = await sb.from('acessos').update(patch).eq('id', existente.id);
     if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao atualizar o acesso.' });
-    return lib.json(res, 200, { ok: true, id: existente.id, telefone, plano, tipo_acesso: 'permanente', criado: false });
+    return lib.json(res, 200, { ok: true, id: existente.id, telefone, plano, tipo_acesso: 'permanente', criado: false, link_magico: magico.link, link: magico.link });
   }
   const { data, error } = await sb.from('acessos').insert({ telefone, email, plano, status: 'pago', tipo_acesso: 'permanente', expira_em: null, upsells: [], origem: 'comprovante-robychat' }).select('id').single();
   if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao gravar o acesso.' });
-  return lib.json(res, 200, { ok: true, id: data.id, telefone, plano, tipo_acesso: 'permanente', criado: true });
+  return lib.json(res, 200, { ok: true, id: data.id, telefone, plano, tipo_acesso: 'permanente', criado: true, link_magico: magico.link, link: magico.link });
 };

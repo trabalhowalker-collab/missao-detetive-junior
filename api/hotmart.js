@@ -55,6 +55,8 @@ module.exports = async (req, res) => {
   }
   const plano = nomePlano(dados);
   const agora = new Date().toISOString();
+  // Link magico (7 dias) para mandar na mensagem de pagamento confirmado (so quando pago).
+  const magico = status === 'pago' ? lib.gerarLinkMagico(lib.baseUrl(req), { tel: contato.telefone, email: contato.email, plano, tipo_acesso: 'permanente' }) : null;
   if (existente) {
     const upsells = Array.isArray(existente.upsells) ? existente.upsells.slice() : [];
     let novoPlano = existente.plano || plano;
@@ -63,9 +65,9 @@ module.exports = async (req, res) => {
     if (status === 'pago') { patch.tipo_acesso = 'permanente'; patch.expira_em = null; }
     const { error } = await sb.from('acessos').update(patch).eq('id', existente.id);
     if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao atualizar o acesso.' });
-    return lib.json(res, 200, { ok: true, evento, id: existente.id, status });
+    return lib.json(res, 200, { ok: true, evento, id: existente.id, status, ...(magico ? { link_magico: magico.link, link: magico.link } : {}) });
   }
   const { data, error } = await sb.from('acessos').insert({ telefone: contato.telefone, email: contato.email, plano, status, tipo_acesso: 'permanente', expira_em: null, upsells: [], origem: 'hotmart' }).select('id').single();
   if (error) return lib.json(res, 500, { ok: false, erro: 'Erro ao gravar o acesso.' });
-  return lib.json(res, 200, { ok: true, evento, id: data.id, status });
+  return lib.json(res, 200, { ok: true, evento, id: data.id, status, ...(magico ? { link_magico: magico.link, link: magico.link } : {}) });
 };
