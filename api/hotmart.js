@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
   const sb = lib.supabase();
   if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
   const contato = extrairContato(dados);
-  If (!contato.email && !contato.telefone) { lib.log400('hotmart', 'Sem telefone ou e-mail no evento.', corpo); return lib.json(res, 400, { ok: false, erro: 'Sem telefone ou e-mail no evento.' }); }
+  if (!contato.email && !contato.telefone) { lib.log400('hotmart', 'Sem telefone ou e-mail no evento.', corpo); return lib.json(res, 400, { ok: false, erro: 'Sem telefone ou e-mail no evento.' }); }
   let status = null;
   if (evento === 'PURCHASE_APPROVED' || evento === 'PURCHASE_COMPLETE' || evento === 'PURCHASE_APROVADA') status = 'pago';
   else if (evento === 'PURCHASE_REFUNDED' || evento === 'PURCHASE_REEMBOLSADA') status = 'reembolsado';

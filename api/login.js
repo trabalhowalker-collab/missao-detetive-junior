@@ -7,8 +7,8 @@ const lib = require('./_lib');
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return lib.json(res, 405, { ok: false, erro: 'Método não permitido.' });
   const corpo = await lib.lerCorpo(req);
-  Const entrada = String(lib.campo(corpo, 'identificador', 'telefone', 'phone', 'email', 'e-mail') || '').trim();
-  If (!entrada) { lib.log400('login', 'Sem identificador.', corpo); return lib.json(res, 400, { ok: false, erro: 'Informe o telefone ou o e-mail da compra.' }); }
+  const entrada = String(lib.campo(corpo, 'identificador', 'telefone', 'phone', 'email', 'e-mail') || '').trim();
+  if (!entrada) { lib.log400('login', 'Sem identificador.', corpo); return lib.json(res, 400, { ok: false, erro: 'Informe o telefone ou o e-mail da compra.' }); }
   const sb = lib.supabase();
   if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
   let consulta;

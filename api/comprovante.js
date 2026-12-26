@@ -29,12 +29,12 @@ module.exports = async (req, res) => {
   }
   const sb = lib.supabase();
   if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
-  Let telefone = lib.normalizarTelefone(lib.campo(corpo, 'telefone', 'phone', 'celular', 'whatsapp'));
+  let telefone = lib.normalizarTelefone(lib.campo(corpo, 'telefone', 'phone', 'celular', 'whatsapp'));
   // Telefone de 12 dígitos sem o 9 ganha o 9 apos o DDD (lib.normalizarTelefone).
   if (!telefone) { lib.log400('comprovante', 'Telefone inválido.', corpo); return lib.json(res, 400, { ok: false, erro: 'Telefone inválido.' }); }
-  Const valor = lib.normalizarValor(lib.campo(corpo, 'valor', 'value', 'preco', 'price'));;
+  const valor = lib.normalizarValor(lib.campo(corpo, 'valor', 'value', 'preco', 'price'));
   if (valor !== 14.9 && valor !== 19.9) { lib.log400('comprovante', 'Valor inválido.', corpo); return lib.json(res, 400, { ok: false, erro: 'Valor inválido. Use 14.90 ou 19.90.' }); }
-  Const plano = normalizarPlano(lib.campo(corpo, 'plano', 'plan', 'produto', 'product'), valor);
+  const plano = normalizarPlano(lib.campo(corpo, 'plano', 'plan', 'produto', 'product'), valor);
   if (!plano) { lib.log400('comprovante', 'Plano inválido.', corpo); return lib.json(res, 400, { ok: false, erro: 'Plano inválido.' }); }
   const email = lib.normalizarEmail(lib.campo(corpo, 'email', 'e-mail') || '') || null;
   // Busca registro existente por telefone (ou e-mail, se informado).
