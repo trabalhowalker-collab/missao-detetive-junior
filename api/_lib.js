@@ -7,6 +7,61 @@ const SESSION_COOKIE = 'mdj_sess';
 const ADMIN_COOKIE = 'mdj_admin';
 const REVALIDAR_MS = 15 * 60 * 1000; // revalida o acesso a cada 15 minutos, no máximo
 
+// Normaliza telefone para 13 digitos (55 + DDD + 9 + numero).
+// Aceita 10/11 digitos (prefixa 55) e 12 digitos sem o 9 (55 + DDD + 8 digitos),
+// inserindo o 9 apos o DDD. 13 digitos sao mantidos como estao.
+function normalizarTelefone(v) {
+  const d = String(v == null ? '' : v).replace(/\D/g, '');
+  if (d.length === 10 || d.length === 11) return '55' + d;
+  if (d.length === 12 && d.startsWith('55')) return d.slice(0, 4) + '9' + d.slice(4);
+  return d;
+}
+
+// Normaliza valor: aceita numero (19.90), centavos (1990 -> 19.90) e
+// formato BR ("R$ 19,90" / "19,90" / "1.990,00"). Retorna numero ou null.
+function normalizarValor(v) {
+  if (v == null || v === '') return null;
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v)) return null;
+    return Number.isInteger(v) && Math.abs(v) >= 100 ? v / 100 : v;
+  }
+  const s = String(v).trim().replace(/R\$\s*/i, '').replace(/\s/g, '');
+  if (!s) return null;
+  if (/^-?\d+$/.test(s)) {
+    const n = parseInt(s, 10);
+    return Math.abs(n) >= 100 ? n / 100 : n;
+  }
+  const limpo = s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s;
+  const n = parseFloat(limpo);
+  return Number.isFinite(n) ? n : null;
+}
+
+// Busca um campo no corpo e em subobjetos data/dados, sob varios nomes.
+function campo(corpo, ...nomes) {
+  const fontes = [corpo, corpo && corpo.data, corpo && corpo.dados].filter(
+    (f) => f && typeof f === 'object'
+  );
+  for (const f of fontes) {
+    for (const nome of nomes) {
+      const v = f[nome];
+      if (v !== undefined && v !== null && v !== '') return v;
+    }
+  }
+  return undefined;
+}
+
+// Registra 400 no log com APENAS as chaves recebidas (sem valores, sem token).
+function log400(rota, motivo, corpo) {
+  const chaves = (o) => (o && typeof o === 'object' ? Object.keys(o) : []);
+  console.error(JSON.stringify({
+    rota,
+    erro: motivo,
+    chaves: chaves(corpo),
+    chavesData: chaves(corpo && corpo.data),
+    chavesDados: chaves(corpo && corpo.dados),
+  }));
+}
+
 function supabase() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_KEY;
@@ -79,4 +134,4 @@ function compararSeguro(a, b) {
   return crypto.timingSafeEqual(x, y);
 }
 
-module.exports = { supabase, json, lerCorpo, lerCookies, assinar, verificar, cookieSessao, cookieAdmin, limparCookie, soDigitos, normalizarEmail, ehEmail, compararSeguro, SESSION_COOKIE, ADMIN_COOKIE, REVALIDAR_MS };
+module.exports = { supabase, json, lerCorpo, lerCookies, assinar, verificar, cookieSessao, cookieAdmin, limparCookie, soDigitos, normalizarEmail, ehEmail, compararSeguro, SESSION_COOKIE, ADMIN_COOKIE, REVALIDAR_MS, normalizarTelefone, normalizarValor, campo, log400 };

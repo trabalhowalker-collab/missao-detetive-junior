@@ -7,8 +7,8 @@ const lib = require('./_lib');
 module.exports = async (req, res) => {
   if (req.method !== 'POST') return lib.json(res, 405, { ok: false, erro: 'Método não permitido.' });
   const corpo = await lib.lerCorpo(req);
-  const entrada = String(corpo.identificador || corpo.telefone || corpo.email || '').trim();
-  if (!entrada) return lib.json(res, 400, { ok: false, erro: 'Informe o telefone ou o e-mail da compra.' });
+  Const entrada = String(lib.campo(corpo, 'identificador', 'telefone', 'phone', 'email', 'e-mail') || '').trim();
+  If (!entrada) { lib.log400('login', 'Sem identificador.', corpo); return lib.json(res, 400, { ok: false, erro: 'Informe o telefone ou o e-mail da compra.' }); }
   const sb = lib.supabase();
   if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
   let consulta;
@@ -16,8 +16,8 @@ module.exports = async (req, res) => {
     const email = lib.normalizarEmail(entrada);
     consulta = sb.from('acessos').select('*').eq('email', email).maybeSingle();
   } else {
-    let tel = lib.soDigitos(entrada);
-    if (tel.length === 10 || tel.length === 11) tel = '55' + tel;
+    let tel = lib.normalizarTelefone(entrada);
+    // Telefone de 12 dígitos sem o 9 ganha o 9 apos o DDD (lib.normalizarTelefone).
     consulta = sb.from('acessos').select('*').eq('telefone', tel).maybeSingle();
   }
   const { data, error } = await consulta;

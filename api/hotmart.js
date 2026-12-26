@@ -11,8 +11,8 @@ const lib = require('./_lib');
 function extrairContato(dados) {
   const comprador = (dados && (dados.buyer || dados.comprador)) || {};
   const email = lib.normalizarEmail(comprador.email || dados.email || '');
-  let tel = lib.soDigitos(comprador.phone || comprador.checkout_phone || comprador.phone_checkout_number || dados.telefone || dados.phone || '');
-  if (tel.length === 10 || tel.length === 11) tel = '55' + tel;
+  let tel = lib.normalizarTelefone(comprador.phone || comprador.checkout_phone || comprador.phone_checkout_number || dados.telefone || dados.phone || '');
+  // Telefone de 12 dígitos sem o 9 ganha o 9 apos o DDD (lib.normalizarTelefone).
   return { email: email || null, telefone: tel || null };
 }
 
@@ -37,7 +37,7 @@ module.exports = async (req, res) => {
   const sb = lib.supabase();
   if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
   const contato = extrairContato(dados);
-  if (!contato.email && !contato.telefone) return lib.json(res, 400, { ok: false, erro: 'Sem telefone ou e-mail no evento.' });
+  If (!contato.email && !contato.telefone) { lib.log400('hotmart', 'Sem telefone ou e-mail no evento.', corpo); return lib.json(res, 400, { ok: false, erro: 'Sem telefone ou e-mail no evento.' }); }
   let status = null;
   if (evento === 'PURCHASE_APPROVED' || evento === 'PURCHASE_COMPLETE' || evento === 'PURCHASE_APROVADA') status = 'pago';
   else if (evento === 'PURCHASE_REFUNDED' || evento === 'PURCHASE_REEMBOLSADA') status = 'reembolsado';

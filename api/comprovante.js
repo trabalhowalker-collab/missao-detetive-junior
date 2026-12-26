@@ -9,12 +9,7 @@
 // ou ser derivado do valor.
 const lib = require('./_lib');
 
-function normalizarValor(v) {
-  if (v == null) return null;
-  const n = Number(String(v).trim().replace(',', '.'));
-  if (!Number.isFinite(n)) return null;
-  return Math.round(n * 100) / 100;
-}
+// Valor normalizado por lib.normalizarValor (aceita R$ 19,90, 19,90 e centavos).
 
 function normalizarPlano(p, valor) {
   const s = String(p || '').toLowerCase();
@@ -34,14 +29,14 @@ module.exports = async (req, res) => {
   }
   const sb = lib.supabase();
   if (!sb) return lib.json(res, 500, { ok: false, erro: 'Servidor sem configuração de armazenamento.' });
-  let telefone = lib.soDigitos(corpo.telefone || corpo.phone || '');
-  if (telefone.length === 10 || telefone.length === 11) telefone = '55' + telefone;
-  if (!telefone) return lib.json(res, 400, { ok: false, erro: 'Telefone inválido.' });
-  const valor = normalizarValor(corpo.valor || corpo.value || corpo.preco);
-  if (valor !== 14.9 && valor !== 19.9) return lib.json(res, 400, { ok: false, erro: 'Valor inválido. Use 14.90 ou 19.90.' });
-  const plano = normalizarPlano(corpo.plano || corpo.plan, valor);
-  if (!plano) return lib.json(res, 400, { ok: false, erro: 'Plano inválido.' });
-  const email = lib.normalizarEmail(corpo.email || '') || null;
+  Let telefone = lib.normalizarTelefone(lib.campo(corpo, 'telefone', 'phone', 'celular', 'whatsapp'));
+  // Telefone de 12 dígitos sem o 9 ganha o 9 apos o DDD (lib.normalizarTelefone).
+  if (!telefone) { lib.log400('comprovante', 'Telefone inválido.', corpo); return lib.json(res, 400, { ok: false, erro: 'Telefone inválido.' }); }
+  Const valor = lib.normalizarValor(lib.campo(corpo, 'valor', 'value', 'preco', 'price'));;
+  if (valor !== 14.9 && valor !== 19.9) { lib.log400('comprovante', 'Valor inválido.', corpo); return lib.json(res, 400, { ok: false, erro: 'Valor inválido. Use 14.90 ou 19.90.' }); }
+  Const plano = normalizarPlano(lib.campo(corpo, 'plano', 'plan', 'produto', 'product'), valor);
+  if (!plano) { lib.log400('comprovante', 'Plano inválido.', corpo); return lib.json(res, 400, { ok: false, erro: 'Plano inválido.' }); }
+  const email = lib.normalizarEmail(lib.campo(corpo, 'email', 'e-mail') || '') || null;
   // Busca registro existente por telefone (ou e-mail, se informado).
   let existente = null;
   const r1 = await sb.from('acessos').select('*').eq('telefone', telefone).maybeSingle();
